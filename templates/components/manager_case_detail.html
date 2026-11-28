@@ -1,0 +1,75 @@
+<div class="site-container page-section manager-detail">
+
+  <a class="back-link" href="{% url 'core:dashboard' %}">{% include 'components/icon.html' with name='arrow-left' %}Kembali ke daftar laporan</a>
+  <header class="manager-heading">
+    <div><p class="eyebrow">Pengelola <span aria-hidden="true">·</span> <span class="mono">{{ case.reference }}</span></p><h1>{% if can_assign %}Atur penugasan{% else %}Pantau laporan{% endif %}</h1><p class="manager-case-location">{{ case.location.name }}</p></div>
+    <span class="status-pill status-{{ case.status }}">{{ case.status_label }}</span>
+  </header>
+
+  <div class="manager-case-layout">
+    <section class="panel content-panel manager-case-reading manager-spotlight manager-spotlight-orange" aria-labelledby="case-description-title">
+      <div class="manager-spotlight-copy">
+      <h2 id="case-description-title">{% if can_assign %}1. Baca laporan{% else %}Hambatan yang dilaporkan{% endif %}</h2>
+      <p class="manager-case-date">Dilaporkan {{ case.created_at|date:'j M Y, H.i' }}</p>
+      <p class="report-description">{{ case.description|linebreaksbr }}</p>
+      {% if has_photo %}<div class="staff-report-photo"><h3>Foto dari pelapor</h3><a href="{% url 'core:case_photo' case.pk %}"><img src="{% url 'core:case_photo' case.pk %}" alt="Foto hambatan yang dilampirkan pelapor; lihat deskripsi laporan untuk konteks" loading="lazy"></a><p class="field-hint">Foto menggambarkan kondisi yang dilaporkan, bukan hasil pemeriksaan.</p></div>{% endif %}
+      <div class="meta-line"><span>Jenis hambatan</span><strong>{{ case.barrier_type_label }}</strong></div>
+      {% if can_assign %}<p class="manager-reading-note">Setelah membaca, isi petugas dan rencana di formulir penugasan.</p>{% endif %}
+      </div>
+    </section>
+
+    {% if can_assign %}
+      <section class="panel form-panel manager-assignment" aria-labelledby="assignment-title">
+        <h2 id="assignment-title">2. Atur penugasan</h2>
+        <p>Pilih siapa yang menangani laporan dan langkah yang akan dilakukan.</p>
+        <form method="post" action="{% url 'core:assign' case.pk %}" data-submit-form>
+          {% csrf_token %}
+          {{ assignment_form.version }}
+          {% include 'components/form_errors.html' with form=assignment_form %}
+          <fieldset class="manager-form-group"><legend>Pilih penanggung jawab</legend>
+            {% include 'components/field.html' with field=assignment_form.assignee label='Petugas penanganan' hint='Petugas ini yang akan memulai pekerjaan dan mencatat tindakannya.' %}
+            {% include 'components/field.html' with field=assignment_form.checker label='Pemeriksa yang ditunjuk' hint='Penunjukan dicatat sekarang; pemeriksaan hasil belum tersedia pada demo ini.' %}
+          </fieldset>
+          <fieldset class="manager-form-group"><legend>Tulis rencana tindakan</legend>
+            {% include 'components/field.html' with field=assignment_form.barrier_type label='Jenis hambatan' %}
+            {% include 'components/field.html' with field=assignment_form.action_plan label='Rencana tindakan' hint='Tulis langkah yang realistis, misalnya memindahkan pot dari jalur landai. Rencana dapat dibaca pelapor.' %}
+          </fieldset>
+          <details class="optional-fields" {% if assignment_form.blocker_note.errors or assignment_form.internal_note.errors or assignment_form.blocker_note.value or assignment_form.internal_note.value %}open{% endif %}><summary>Tambahkan catatan (opsional)</summary><div>
+            {% include 'components/field.html' with field=assignment_form.blocker_note label='Kendala saat ini' hint='Dapat dilihat pelapor, misalnya menunggu anggaran perbaikan.' %}
+            {% include 'components/field.html' with field=assignment_form.internal_note label='Catatan internal petugas' hint='Hanya terlihat di area petugas. Tetap hindari data pribadi yang tidak diperlukan.' %}
+          </div></details>
+          <div class="manager-save"><h3>3. Simpan penugasan</h3><p>Periksa pilihan Anda. Setelah disimpan, petugas yang ditunjuk dapat memulai penanganan melalui akunnya.</p><button class="button button-primary button-full" type="submit" data-submit-label="Menyimpan penugasan…">Simpan penugasan</button></div>
+        </form>
+      </section>
+    {% else %}
+      <section class="panel content-panel manager-next-step" aria-labelledby="manager-next-title">
+        {% if case.status == 'awaiting_check' %}<p class="eyebrow">Tahap terakhir demo</p><h2 id="manager-next-title">Menunggu pemeriksaan hasil</h2><p>Tindakan petugas sudah tercatat. Anda dapat membaca tindakan dan kendala yang masih ada di bawah.</p><p class="manager-important">Laporan belum dinyatakan selesai. Pencatatan hasil pemeriksaan belum tersedia pada versi demo ini.</p>{% else %}<h2 id="manager-next-title">Petugas sedang menangani laporan</h2><p>Pantau penugasan dan catatan tindakan di bawah. Rencana tidak dapat diubah pada tahap ini.</p><p>Memulai penanganan dan mencatat pekerjaan dilakukan melalui akun petugas yang ditugaskan.</p>{% endif %}
+        <a class="button button-secondary" href="#actions-title">Lihat catatan tindakan {% include 'components/icon.html' with name='arrow-right' %}</a>
+      </section>
+    {% endif %}
+  </div>
+
+  <details class="panel manager-saved-data"{% if not can_assign %} open{% endif %}>
+    <summary><span id="handling-title">Penugasan dan catatan tersimpan</span><span class="manager-disclosure-label">Buka / tutup</span></summary>
+    <div>
+      <dl class="handling-details"><div><dt>Petugas penanganan</dt><dd>{% if case.assignee %}{{ case.assignee.get_full_name|default:case.assignee.username }}{% else %}Belum ditugaskan{% endif %}</dd></div><div><dt>Pemeriksa yang ditunjuk</dt><dd>{% if case.checker %}{{ case.checker.get_full_name|default:case.checker.username }}{% else %}Belum ditentukan{% endif %}</dd></div></dl>
+      {% if case.action_plan %}<div class="detail-subsection"><h3>Rencana tindakan</h3><p>{{ case.action_plan|linebreaksbr }}</p></div>{% endif %}
+      {% if case.blocker_note %}<div class="blocker-box"><h3>{% include 'components/icon.html' with name='alert' %} Kendala yang masih ada</h3><p>{{ case.blocker_note|linebreaksbr }}</p></div>{% endif %}
+      {% if case.internal_note %}<div class="internal-note"><div><h3>Catatan internal</h3><span class="quiet-badge">Hanya petugas</span></div><p>{{ case.internal_note|linebreaksbr }}</p></div>{% endif %}
+    </div>
+  </details>
+
+  <section class="panel content-panel manager-records" aria-labelledby="actions-title">
+    <h2 id="actions-title">Tindakan yang tercatat</h2>
+    {% if actions %}<div class="action-records">{% for action_record in actions %}<article class="action-record"><div class="action-record-header"><strong>{{ action_record.actor.get_full_name|default:action_record.actor.username }}</strong><time datetime="{{ action_record.created_at|date:'c' }}">{{ action_record.created_at|date:'j M Y, H.i' }}</time></div><p>{{ action_record.summary|linebreaksbr }}</p>{% if action_record.remaining_blocker %}<div class="action-blocker"><strong>Kendala tersisa</strong><p>{{ action_record.remaining_blocker|linebreaksbr }}</p></div>{% endif %}</article>{% endfor %}</div>{% else %}<p>Belum ada tindakan yang dicatat.</p>{% endif %}
+  </section>
+  <section class="panel content-panel manager-history" aria-labelledby="staff-timeline-title"><h2 id="staff-timeline-title">Riwayat laporan</h2>{% include 'components/timeline.html' with events=events include_internal=True %}<div class="planned-feature-slot">{% include 'components/planned_link.html' with feature_key='recurrence' label='Hubungkan kejadian berulang' %}</div></section>
+
+  {% if can_delete %}
+    <section class="panel case-removal-section" aria-labelledby="case-removal-title">
+      <div><h2 id="case-removal-title">Pindahkan laporan ke Sampah</h2><p>Gunakan bila laporan perlu dikeluarkan dari daftar aktif, misalnya karena duplikat atau data uji. Laporan juga disembunyikan dari pelacakan publik. Tindakan dan riwayat tetap disimpan; pengelola dapat memulihkannya.</p></div>
+      <a class="button button-danger-outline" href="{% url 'core:case_delete' case.pk %}">Pindahkan ke Sampah</a>
+    </section>
+  {% endif %}
+  <div class="manager-demo-note">{% include 'components/icon.html' with name='shield' %}<p>Rencana dan tindakan dapat dilihat pelapor. Catatan internal tetap berada di area petugas. Alur demo berakhir pada <strong>Menunggu pemeriksaan</strong>.</p></div>
+</div>

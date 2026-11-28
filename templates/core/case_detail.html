@@ -1,0 +1,69 @@
+{% extends 'workspace_base.html' %}
+{% block title %}{{ case.reference }} — {% if staff_profile.role == 'manager' %}Pengelola{% elif staff_profile.role == 'worker' %}Tugas saya{% elif staff_profile.role == 'checker' %}Bahan pemeriksaan{% else %}Area petugas{% endif %}{% endblock %}
+{% block body_class %}staff-page workspace-shell{% if staff_profile.role == 'manager' %} manager-workspace{% elif staff_profile.role == 'worker' %} role-workspace worker-workspace{% elif staff_profile.role == 'checker' %} role-workspace checker-workspace{% endif %}{% endblock %}
+{% block content %}
+{% if staff_profile.role == 'manager' %}
+{% include 'components/manager_case_detail.html' %}
+{% elif staff_profile.role == 'worker' %}
+{% include 'components/worker_case_detail.html' %}
+{% elif staff_profile.role == 'checker' %}
+{% include 'components/checker_case_detail.html' %}
+{% else %}
+<div class="site-container page-section">
+  <a class="back-link" href="{% url 'core:dashboard' %}">{% if staff_profile.role == 'worker' %}Kembali ke tugas saya{% elif staff_profile.role == 'checker' %}Kembali ke antrean pemeriksaan{% else %}Kembali ke laporan fasilitas{% endif %}</a>
+  <header class="page-heading heading-with-status"><div><p class="eyebrow">{% if staff_profile.role == 'manager' %}Pengelola{% elif staff_profile.role == 'worker' %}Petugas penanganan{% elif staff_profile.role == 'checker' %}Pemeriksa{% else %}Petugas{% endif %} <span aria-hidden="true">·</span> <span class="mono">{{ case.reference }}</span></p><h1>{% if staff_profile.role == 'manager' %}{% if can_assign %}Atur penugasan{% else %}Pantau laporan{% endif %}{% elif staff_profile.role == 'worker' %}Tugas penanganan{% elif staff_profile.role == 'checker' %}Bahan pemeriksaan{% else %}Detail laporan{% endif %}</h1><p>{{ case.location.name }} · Dilaporkan {{ case.created_at|date:'j M Y, H.i' }}</p></div><span class="status-pill status-pill-lg status-{{ case.status }}">{{ case.status_label }}</span></header>
+
+  <section class="role-guide role-guide-{{ staff_profile.role }} role-guide-compact" aria-labelledby="detail-role-title"><div>{% if staff_profile.role == 'checker' %}<h2 id="detail-role-title">Anda ditunjuk sebagai pemeriksa.</h2><p>Baca hambatan, rencana, tindakan petugas, dan kendala yang tersisa. <strong>Pencatatan hasil pemeriksaan belum tersedia di versi ini.</strong></p>{% elif can_assign %}<h2 id="detail-role-title">Anda mengatur penugasan laporan ini.</h2><p>Pilih petugas dan pemeriksa, lalu tulis rencana yang realistis. Memulai penanganan dan mencatat pekerjaan dilakukan melalui akun petugas yang ditugaskan.</p>{% elif can_start %}<h2 id="detail-role-title">Tugas ini menunggu Anda mulai.</h2><p>Periksa hambatan dan rencananya, lalu pilih Mulai penanganan saat pekerjaan benar-benar dimulai.</p>{% elif can_record_action %}<h2 id="detail-role-title">Catat pekerjaan yang sudah Anda lakukan.</h2><p>Isi tindakan nyata dan kendala yang tersisa. Setelah disimpan, laporan menunggu pemeriksaan.</p>{% elif staff_profile.role == 'worker' %}<h2 id="detail-role-title">Tindakan Anda sudah tercatat.</h2><p>Anda dapat membaca kembali catatan dan riwayat. Hasilnya belum dinyatakan selesai sebelum diperiksa.</p>{% else %}<h2 id="detail-role-title">Pantau tindak lanjut petugas.</h2><p>Lihat tindakan, kendala, dan riwayat laporan. Pemeriksaan hasil belum tersedia pada versi ini.</p>{% endif %}</div>{% if staff_profile.role == 'checker' %}<a class="button button-secondary role-guide-link" href="#actions-title">Lihat catatan tindakan</a>{% elif can_assign %}<a class="button button-secondary role-guide-link" href="#assignment-title">Ke formulir penugasan</a>{% elif can_start %}<a class="button button-secondary role-guide-link" href="#start-title">Ke langkah mulai</a>{% elif can_record_action %}<a class="button button-secondary role-guide-link" href="#record-action-title">Ke formulir tindakan</a>{% endif %}</section>
+
+  <div class="staff-detail-layout">
+    <div class="detail-main">
+      <section class="panel content-panel" aria-labelledby="case-description-title"><div class="section-title"><span class="icon-tile icon-tile-sm">{% include 'components/icon.html' with name='note' %}</span><h2 id="case-description-title">Hambatan yang dilaporkan</h2></div><p class="report-description">{{ case.description|linebreaksbr }}</p>{% if has_photo %}<div class="staff-report-photo"><h3>Foto dari pelapor</h3><a href="{% url 'core:case_photo' case.pk %}"><img src="{% url 'core:case_photo' case.pk %}" alt="Foto hambatan yang dilampirkan pelapor; lihat deskripsi laporan untuk konteks" loading="lazy"></a><p class="field-hint">Foto menggambarkan kondisi yang dilaporkan, bukan hasil pemeriksaan.</p></div>{% endif %}<div class="meta-line"><span>Jenis hambatan</span><strong>{{ case.barrier_type_label }}</strong></div></section>
+
+      <section class="panel content-panel" aria-labelledby="handling-title"><h2 id="handling-title">Data penanganan</h2><dl class="handling-details"><div><dt>Petugas penanganan</dt><dd>{% if case.assignee %}{{ case.assignee.get_full_name|default:case.assignee.username }}{% else %}<span class="muted">Belum ditugaskan</span>{% endif %}</dd></div><div><dt>Pemeriksa yang ditunjuk</dt><dd>{% if case.checker %}{{ case.checker.get_full_name|default:case.checker.username }}{% else %}<span class="muted">Belum ditentukan</span>{% endif %}</dd></div></dl>{% if case.action_plan %}<div class="detail-subsection"><h3>Rencana tindakan</h3><p>{{ case.action_plan|linebreaksbr }}</p></div>{% endif %}{% if case.blocker_note %}<div class="blocker-box"><h3>{% include 'components/icon.html' with name='alert' %} Kendala yang masih ada</h3><p>{{ case.blocker_note|linebreaksbr }}</p></div>{% endif %}{% if case.internal_note %}<div class="internal-note"><div><h3>Catatan internal</h3><span class="quiet-badge">Hanya petugas</span></div><p>{{ case.internal_note|linebreaksbr }}</p></div>{% endif %}</section>
+
+      <section class="panel content-panel" aria-labelledby="actions-title"><div class="section-title"><span class="icon-tile icon-tile-sm">{% include 'components/icon.html' with name='tool' %}</span><h2 id="actions-title">Tindakan yang tercatat</h2></div>{% if actions %}<div class="action-records">{% for action_record in actions %}<article class="action-record"><div class="action-record-header"><strong>{{ action_record.actor.get_full_name|default:action_record.actor.username }}</strong><time datetime="{{ action_record.created_at|date:'c' }}">{{ action_record.created_at|date:'j M Y, H.i' }}</time></div><p>{{ action_record.summary|linebreaksbr }}</p>{% if action_record.remaining_blocker %}<div class="action-blocker"><strong>Kendala tersisa</strong><p>{{ action_record.remaining_blocker|linebreaksbr }}</p></div>{% endif %}</article>{% endfor %}</div>{% else %}<p class="empty-inline">Belum ada tindakan yang dicatat.</p>{% endif %}</section>
+      <section class="panel content-panel" aria-labelledby="staff-timeline-title"><div class="section-title"><span class="icon-tile icon-tile-sm">{% include 'components/icon.html' with name='clock' %}</span><h2 id="staff-timeline-title">Riwayat laporan</h2></div>{% include 'components/timeline.html' with events=events include_internal=True %}{% if staff_profile.role == 'manager' %}<div class="planned-feature-slot">{% include 'components/planned_link.html' with feature_key='recurrence' label='Hubungkan kejadian berulang' %}</div>{% endif %}</section>
+    </div>
+
+    <aside class="staff-action-column" aria-label="Tindakan petugas">
+      {% if can_assign %}
+        <section class="panel form-panel staff-action-panel" aria-labelledby="assignment-title"><div class="panel-heading"><span class="icon-tile icon-tile-teal">{% include 'components/icon.html' with name='users' %}</span><div><h2 id="assignment-title">Rencana dan penugasan</h2><p>Tetapkan siapa yang menangani laporan ini.</p></div></div>
+          <form method="post" action="{% url 'core:assign' case.pk %}" data-submit-form>
+            {% csrf_token %}
+            {{ assignment_form.version }}
+            {% include 'components/form_errors.html' with form=assignment_form %}
+            {% include 'components/field.html' with field=assignment_form.assignee label='Petugas penanganan' %}
+            {% include 'components/field.html' with field=assignment_form.checker label='Pemeriksa yang ditunjuk' hint='Penunjukan dicatat sekarang; pemeriksaan hasil belum tersedia pada demo ini.' %}
+            {% include 'components/field.html' with field=assignment_form.barrier_type label='Jenis hambatan' %}
+            {% include 'components/field.html' with field=assignment_form.action_plan label='Rencana tindakan' hint='Jelaskan langkah yang realistis sesuai kewenangan dan sumber daya.' %}
+            <details class="optional-fields" {% if assignment_form.blocker_note.errors or assignment_form.internal_note.errors or assignment_form.blocker_note.value or assignment_form.internal_note.value %}open{% endif %}><summary>Tambahkan catatan</summary><div>{% include 'components/field.html' with field=assignment_form.blocker_note label='Kendala saat ini' hint='Dapat dilihat pelapor, misalnya menunggu anggaran perbaikan.' %}{% include 'components/field.html' with field=assignment_form.internal_note label='Catatan internal petugas' hint='Hanya terlihat di area petugas. Tetap hindari data pribadi yang tidak diperlukan.' %}</div></details>
+            <button class="button button-primary button-full" type="submit" data-submit-label="Menyimpan penugasan…">Simpan penugasan </button>
+          </form>
+        </section>
+      {% endif %}
+
+      {% if can_start %}
+        <section class="panel content-panel start-panel" aria-labelledby="start-title"><span class="icon-tile icon-tile-teal">{% include 'components/icon.html' with name='tool' %}</span><h2 id="start-title">Siap mulai menangani?</h2><p>Laporan ini ditugaskan kepada Anda. Tandai saat penanganan benar-benar dimulai.</p><form method="post" action="{% url 'core:start' case.pk %}" data-submit-form>{% csrf_token %}<input type="hidden" name="version" value="{{ case.version }}"><button class="button button-primary button-full" type="submit" data-submit-label="Memperbarui status…">Mulai penanganan </button></form></section>
+      {% endif %}
+
+      {% if can_record_action %}
+        <section class="panel form-panel staff-action-panel" aria-labelledby="record-action-title"><div class="panel-heading"><span class="icon-tile icon-tile-teal">{% include 'components/icon.html' with name='note' %}</span><div><h2 id="record-action-title">Catat tindakan</h2><p>Isi sesuai pekerjaan yang benar-benar dilakukan.</p></div></div><form method="post" action="{% url 'core:action' case.pk %}" data-submit-form>{% csrf_token %}{{ action_form.version }}{% include 'components/form_errors.html' with form=action_form %}{% include 'components/field.html' with field=action_form.summary label='Tindakan yang dilakukan' hint='Jelaskan apa yang dikerjakan dan kondisi yang Anda temui.' %}{% include 'components/field.html' with field=action_form.remaining_blocker label='Kendala yang masih tersisa' hint='Catat bagian yang belum dapat ditangani, bila ada.' %}<div class="inline-info">{% include 'components/icon.html' with name='info' %}<p>Setelah disimpan, laporan masuk ke <strong>Menunggu pemeriksaan</strong>. Ini belum menandakan masalah terselesaikan.</p></div><button class="button button-primary button-full" type="submit" data-submit-label="Menyimpan tindakan…">Simpan tindakan </button></form></section>
+      {% endif %}
+
+      {% if case.status == 'awaiting_check' %}
+        <section class="panel content-panel waiting-panel" aria-labelledby="waiting-title"><span class="icon-tile icon-tile-warm">{% include 'components/icon.html' with name='clock' %}</span><p class="eyebrow">Tahap terakhir demo</p><h2 id="waiting-title">Tindakan sudah tercatat.</h2><p>Laporan menunggu pemeriksaan hasil. Fitur pemeriksaan dan pengaitan kejadian berulang belum tersedia pada versi demo ini.</p>{% if staff_profile.role == 'checker' %}<div class="planned-feature-slot">{% include 'components/planned_link.html' with feature_key='checker-outcome' label='Catat hasil pemeriksaan' %}</div>{% endif %}<div class="waiting-rule">Laporan tetap belum dinyatakan terselesaikan.</div></section>
+      {% elif not can_assign and not can_start and not can_record_action %}
+        <section class="panel content-panel waiting-panel" aria-labelledby="role-note-title"><span class="icon-tile">{% include 'components/icon.html' with name='clock' %}</span><h2 id="role-note-title">Ikuti penanganan laporan.</h2><p>{% if case.status == 'received' %}Pengelola belum menetapkan petugas dan rencana tindakan.{% elif case.status == 'assigned' %}Laporan menunggu petugas yang ditugaskan untuk memulai penanganan.{% else %}Petugas yang ditugaskan sedang menangani laporan ini.{% endif %}</p><p class="muted">Aksi tersedia sesuai peran dan tahap laporan.</p></section>
+      {% endif %}
+      <div class="aside-note">{% include 'components/icon.html' with name='shield' %}<p>Rencana dan tindakan dapat dilihat pelapor. Catatan internal tetap berada di area petugas.</p></div>
+    </aside>
+  </div>
+  {% if can_delete %}
+    <section class="panel case-removal-section" aria-labelledby="case-removal-title">
+      <div><h2 id="case-removal-title">Pindahkan laporan ke Sampah</h2><p>Gunakan bila laporan perlu dikeluarkan dari daftar aktif, misalnya karena duplikat atau data uji. Laporan juga disembunyikan dari pelacakan publik. Tindakan dan riwayat tetap disimpan; pengelola dapat memulihkannya.</p></div>
+      <a class="button button-danger-outline" href="{% url 'core:case_delete' case.pk %}">Pindahkan ke Sampah</a>
+    </section>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

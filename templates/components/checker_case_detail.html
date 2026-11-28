@@ -1,0 +1,12 @@
+<div class="site-container page-section checker-case-detail">
+  <a class="back-link" href="{% url 'core:dashboard' %}">Kembali ke antrean pemeriksaan</a>
+  <header class="role-heading"><div><p class="eyebrow">Pemeriksa · <span class="mono">{{ case.reference }}</span></p><h1>Bahan pemeriksaan</h1><p class="role-location">{{ case.location.name }}</p><p class="role-meta">Dilaporkan {{ case.created_at|date:'j M Y, H.i' }}</p></div><span class="status-pill status-{{ case.status }}">{{ case.status_label }}</span></header>
+  <section class="role-spotlight role-spotlight-orange role-step-guide" aria-labelledby="detail-role-title"><div class="role-spotlight-copy"><div><p class="role-kicker">Hanya baca · Pemeriksa yang ditunjuk</p><h2 id="detail-role-title">{% if case.status == 'awaiting_check' %}Telaah tindakan dan kendala tersisa.{% else %}Tindakan petugas belum tercatat.{% endif %}</h2><p>{% if case.status == 'awaiting_check' %}Bandingkan catatan pekerjaan dengan laporan awal dan rencana tindakan.{% else %}Anda dapat membaca laporan dan rencana sambil menunggu tindakan petugas.{% endif %}</p></div><a class="button button-primary" href="#actions-title">Lihat catatan tindakan</a></div></section>
+  <div class="checker-evidence-layout">
+    {% include 'components/role_actions.html' %}
+    <aside class="panel role-panel checker-readonly" aria-labelledby="checker-limit-title"><span class="quiet-badge">Hanya baca</span><h2 id="checker-limit-title">Hasil belum dapat ditetapkan</h2><p><strong>Pencatatan hasil pemeriksaan belum tersedia di versi ini.</strong> Tidak ada pengiriman keputusan pemeriksaan pada demo ini.</p><p>{% if case.status == 'awaiting_check' %}Laporan menunggu pemeriksaan hasil dan belum dinyatakan selesai.{% else %}Laporan masih dalam tahap penanganan, belum dinyatakan selesai.{% endif %}</p><div class="role-planned-feature">{% include 'components/planned_link.html' with feature_key='checker-outcome' label='Catat hasil pemeriksaan' %}</div></aside>
+  </div>
+  <div class="role-secondary-layout">{% include 'components/role_report.html' %}{% include 'components/role_handling.html' %}</div>
+  {% include 'components/role_history.html' %}
+  <div class="aside-note">{% include 'components/icon.html' with name='shield' %}<p>Rencana dan tindakan dapat dilihat pelapor. Catatan internal tetap berada di area petugas.</p></div>
+</div>

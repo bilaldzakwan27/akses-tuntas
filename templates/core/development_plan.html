@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Rencana fitur — AksesTuntas{% endblock %}
+{% block content %}
+<div class="site-container page-section roadmap-page">
+  <a class="back-link" href="{% url 'core:home' %}">Kembali ke beranda</a>
+  <header class="page-heading"><p class="eyebrow">Perkembangan produk</p><h1>Rencana fitur AksesTuntas</h1><p>Kenali fitur yang sudah dapat digunakan dan pengembangan yang belum aktif.</p></header>
+
+  <section class="panel roadmap-current" aria-labelledby="current-flow-title">
+    <div class="roadmap-current-heading"><span class="icon-tile icon-tile-teal">{% include 'components/icon.html' with name='check' %}</span><div><p class="eyebrow">Tersedia pada demo</p><h2 id="current-flow-title">Alur laporan hingga pencatatan tindakan</h2></div></div>
+    <p>Anda dapat membuat laporan pada area yang tersedia, melacaknya dengan kode pribadi, dan melihat tindak lanjut. Pengelola dapat mengatur penugasan; petugas yang ditugaskan dapat memulai penanganan dan mencatat tindakan. Alur berhenti pada status <strong>Menunggu pemeriksaan</strong>.</p>
+    <div class="roadmap-current-links"><a class="button button-primary" href="{% url 'core:report' %}">Buat laporan</a><a class="button button-secondary" href="{% url 'core:track' %}">Lacak laporan</a>{% if staff_profile %}<a class="text-link" href="{% url 'core:dashboard' %}">Ke area petugas</a>{% else %}<a class="text-link" href="{% url 'core:staff_login' %}">Masuk petugas</a>{% endif %}</div>
+  </section>
+
+  <section class="roadmap-planned" aria-labelledby="roadmap-planned-title">
+    <div class="section-heading"><div><p class="eyebrow">Belum aktif</p><h2 id="roadmap-planned-title">Fitur yang direncanakan</h2><p>Tautan berlabel Direncanakan hanya menampilkan informasi. Tautan tersebut tidak memproses data atau mengubah status laporan.</p></div></div>
+    <ol class="roadmap-list">
+      {% for feature in planned_features %}
+        <li><article class="panel roadmap-feature" id="{{ feature.key }}" tabindex="-1" aria-labelledby="roadmap-title-{{ feature.key }}"><div class="roadmap-feature-heading"><span class="roadmap-order" aria-hidden="true">{{ forloop.counter }}</span><div><div class="roadmap-feature-meta"><span class="planned-badge">Direncanakan</span><span>{{ feature.stage }}</span></div><h3 id="roadmap-title-{{ feature.key }}">{{ feature.title }}</h3></div></div><p class="roadmap-description">{{ feature.description }}</p><div class="planned-limit"><h4>Yang berlaku saat ini</h4><p>{{ feature.current_limit }}</p></div></article></li>
+      {% empty %}
+        <li class="panel content-panel"><p>Rencana fitur belum tersedia untuk ditampilkan.</p></li>
+      {% endfor %}
+    </ol>
+  </section>
+</div>
+{% endblock %}

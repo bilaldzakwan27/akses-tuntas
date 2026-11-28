@@ -1,0 +1,38 @@
+{% extends 'workspace_base.html' %}
+{% block title %}Sampah laporan — AksesTuntas{% endblock %}
+{% block body_class %}staff-page workspace-shell manager-workspace{% endblock %}
+{% block content %}
+<div class="site-container page-section trash-page">
+
+  <a class="back-link" href="{% url 'core:dashboard' %}">Kembali ke laporan fasilitas</a>
+  <header class="page-heading"><p class="eyebrow">Pengelola · {{ facility.name }}</p><h1>Sampah laporan</h1><p>Laporan di sini disembunyikan dari daftar aktif dan pelacakan publik. Pulihkan laporan untuk melanjutkan penanganan dengan status, tindakan, dan riwayat yang tersimpan.</p></header>
+
+  <section class="panel trash-search-panel" aria-labelledby="trash-list-title">
+    <div class="trash-list-heading"><h2 id="trash-list-title">{{ trash_count|default:0 }} laporan di Sampah</h2><p>Urutan terbaru dipindahkan ke Sampah.</p></div>
+    <form class="filter-form trash-filter-form" method="get" action="{% url 'core:trash' %}">
+      <div class="filter-search"><label for="trash-search">Cari laporan di Sampah</label><div class="search-input-wrap">{% include 'components/icon.html' with name='search' %}<input id="trash-search" type="search" name="q" value="{{ q }}" maxlength="100" placeholder="Nomor laporan, area, atau hambatan…"></div></div>
+      <button class="button button-primary" type="submit">Cari laporan</button>
+      {% if q %}<a class="text-link filter-reset" href="{% url 'core:trash' %}">Hapus pencarian</a>{% endif %}
+    </form>
+  </section>
+
+  {% if cases %}
+    <ul class="trash-list" aria-labelledby="trash-list-title">
+      {% for case in cases %}
+        <li><article class="panel trash-card" aria-labelledby="trash-case-{{ case.pk }}">
+          <div class="trash-card-heading"><div><p class="case-reference mono">{{ case.reference }}</p><h2 id="trash-case-{{ case.pk }}">{{ case.location.name }}</h2></div><div class="trash-status"><span>Status sebelum dipindahkan</span><span class="status-pill status-{{ case.status }}">{{ case.status_label }}</span></div></div>
+          <p class="trash-description">{{ case.description|truncatechars:300 }}</p>
+          <dl class="trash-metadata">
+            <div><dt>Dipindahkan pada</dt><dd><time datetime="{{ case.deleted_at|date:'c' }}">{{ case.deleted_at|date:'j M Y, H.i' }}</time></dd></div>
+            <div><dt>Dipindahkan oleh</dt><dd>{% if case.deleted_by %}{% if case.deleted_by.get_full_name %}{{ case.deleted_by.get_full_name }} <span class="mono">({{ case.deleted_by.username }})</span>{% else %}<span class="mono">{{ case.deleted_by.username }}</span>{% endif %}{% else %}Tidak tercatat{% endif %}</dd></div>
+          </dl>
+          <div class="trash-reason"><h3>Alasan pemindahan <span>· Hanya petugas</span></h3><p>{{ case.deletion_reason|default:'Tidak tercatat.'|linebreaksbr }}</p></div>
+          <div class="trash-card-footer"><p>Pemulihan menampilkan kembali laporan di daftar aktif dan pelacakan publik.</p><form method="post" action="{% url 'core:case_restore' case.pk %}" data-submit-form>{% csrf_token %}<input type="hidden" name="version" value="{{ case.version }}"><button class="button button-secondary" type="submit" aria-label="Pulihkan laporan {{ case.reference }} di {{ case.location.name }}" data-submit-label="Memulihkan laporan…">Pulihkan laporan</button></form></div>
+        </article></li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="panel empty-state"><span class="icon-tile icon-tile-large">{% include 'components/icon.html' with name='note' %}</span><h2>{% if q %}Tidak ada laporan yang cocok{% else %}Sampah masih kosong{% endif %}</h2><p>{% if q %}Coba nomor laporan, area, atau kata lain dalam deskripsi hambatan.{% else %}Laporan yang dipindahkan ke Sampah akan tampil di sini dan dapat dipulihkan oleh pengelola.{% endif %}</p>{% if q %}<a class="button button-secondary" href="{% url 'core:trash' %}">Tampilkan isi Sampah</a>{% else %}<a class="button button-secondary" href="{% url 'core:dashboard' %}">Kembali ke laporan fasilitas</a>{% endif %}</div>
+  {% endif %}
+</div>
+{% endblock %}

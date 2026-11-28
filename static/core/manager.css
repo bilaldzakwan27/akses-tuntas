@@ -1,0 +1,204 @@
+/* Pengelola: task-first workspace, derived from DESIGN-framer.md.
+   No new palette or fonts. Body-lg (18px) and 50px controls are deliberate
+   application variants for readable instructions and comfortable interaction.
+   All selectors are role-scoped; public, worker, and checker screens are unchanged. */
+.manager-workspace main { font-size: 18px; line-height: 1.4; }
+.manager-workspace h1 { font-size: 40px; line-height: 1.13; letter-spacing: -.05em; }
+.manager-workspace h2 { font-size: 24px; line-height: 1.2; }
+.manager-workspace h3 { font-size: 22px; line-height: 1.2; }
+.manager-workspace .page-section { padding-top: 25px; }
+.manager-workspace .button, .manager-workspace .text-link, .manager-workspace .back-link { min-height: 50px; font-size: 18px; padding: 10px 20px; }
+.manager-workspace .back-link { padding-left: 0; }
+.manager-workspace input:not([type="hidden"]), .manager-workspace select, .manager-workspace textarea { min-height: 50px; font-size: 18px; line-height: 1.4; }
+.manager-workspace label { font-size: 18px; }
+.manager-workspace .field-hint, .manager-workspace .field-errors, .manager-workspace .error-summary { font-size: 15px; line-height: 1.4; }
+.manager-workspace .field-optional { font-size: 15px; }
+.manager-workspace .status-pill { font-size: 14px; padding: 5px 8px; }
+.manager-workspace .eyebrow, .manager-workspace .case-reference, .manager-workspace .quiet-badge { font-size: 15px; }
+.manager-workspace .quiet-badge { border-radius: var(--radius-sm); }
+.manager-workspace .manager-navigation { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid var(--hairline); }
+.manager-workspace .manager-navigation a { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 10px 20px; border-radius: var(--radius-pill); color: var(--ink); background: var(--surface-1); font-size: 18px; text-decoration: none; }
+.manager-workspace .manager-navigation a[aria-current="page"] { background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--hairline); }
+.manager-workspace .manager-navigation a:hover { background: var(--surface-2); }
+.manager-workspace .manager-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-bottom: 30px; }
+.manager-workspace .manager-heading .eyebrow { margin-bottom: 10px; }
+.manager-workspace .manager-heading h1 { margin-bottom: 10px; }
+.manager-workspace .manager-heading p:not(.eyebrow) { margin-bottom: 0; color: var(--ink); font-size: 18px; }
+.manager-workspace .manager-toolbar { display: flex; align-items: flex-end; flex-direction: column; gap: 15px; }
+.manager-workspace .manager-toolbar .manager-navigation { margin: 0; padding: 0; border: 0; }
+.manager-workspace .manager-toolbar .quiet-badge { align-self: flex-end; }
+.manager-workspace .manager-overview { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); gap: 20px; margin-bottom: 40px; }
+.manager-workspace .manager-priority, .manager-workspace .manager-metrics { padding: 25px 30px; border: 1px solid var(--hairline); border-radius: var(--radius-xl); background: var(--surface-2); }
+.manager-workspace .manager-priority { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 20px; }
+.manager-workspace .manager-priority .button { white-space: nowrap; }
+.manager-workspace .manager-priority p { margin-bottom: 0; font-size: 18px; }
+.manager-workspace .manager-priority .manager-kicker { margin-bottom: 10px; font-size: 15px; color: var(--ink-muted); }
+.manager-workspace .manager-priority h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin-bottom: 15px; }
+.manager-workspace .manager-count { font-size: 40px; font-weight: 500; letter-spacing: -.05em; line-height: 1; }
+/* Signature spotlight cards: color belongs to individual cards, never to
+   sections, inputs or status badges. Opaque text backing preserves contrast. */
+.manager-workspace .manager-spotlight { position: relative; isolation: isolate; overflow: hidden; border: 1px solid rgba(255,255,255,.1); border-radius: var(--radius-xxl); box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+.manager-workspace .manager-spotlight::before { content: ""; position: absolute; right: -100px; top: -180px; width: 320px; height: 320px; border: 1px solid rgba(255,255,255,.1); border-radius: var(--radius-full); pointer-events: none; }
+.manager-workspace .manager-spotlight > * { position: relative; z-index: 1; }
+.manager-workspace .manager-spotlight.manager-spotlight-violet { background-color: var(--gradient-violet); background-image: radial-gradient(ellipse at 100% 0%, var(--gradient-magenta) 0%, transparent 65%), linear-gradient(135deg, var(--gradient-violet), var(--gradient-magenta)); }
+.manager-workspace .manager-priority.manager-spotlight { padding: 10px; }
+.manager-workspace .manager-spotlight-copy { padding: 15px 20px; border-radius: var(--radius-xl); background: var(--surface-1); }
+.manager-workspace .manager-priority.manager-spotlight > .button { margin-right: 15px; }
+.manager-workspace .manager-metrics { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: start; gap: 15px; margin: 0; background: var(--surface-1); }
+.manager-workspace .manager-metrics > div { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 15px; padding: 0; height: 100%; }
+.manager-workspace .manager-metrics > div + div { border-left: 1px solid var(--hairline); padding-left: 15px; }
+.manager-workspace .manager-metrics dt { font-size: 15px; }
+.manager-workspace .manager-metrics dt span { display: block; color: var(--ink-muted); font-size: 15px; margin-top: 4px; }
+.manager-workspace .manager-metrics dd { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; font-size: 24px; font-weight: 500; }
+/* Small decorative accents extend the spotlight family, not status semantics.
+   Labels/counts stay white; violet/magenta/orange/coral never imply completion. */
+.manager-workspace .manager-metrics > div::before { content: ""; position: absolute; top: -10px; left: 0; width: 25px; height: 2px; border-radius: var(--radius-pill); }
+.manager-workspace .manager-metric-total::before { background: var(--gradient-magenta); }
+.manager-workspace .manager-metric-progress::before { background: var(--gradient-orange); }
+.manager-workspace .manager-metric-awaiting::before { background: var(--gradient-coral); }
+.manager-workspace .manager-metric-total dd > .icon { color: var(--gradient-magenta); }
+.manager-workspace .manager-metric-progress dd > .icon { color: var(--gradient-orange); }
+.manager-workspace .manager-metric-awaiting dd > .icon { color: var(--gradient-coral); }
+.manager-workspace .manager-section-heading h2::before, .manager-workspace #assignment-title::before, .manager-workspace #actions-title::before, .manager-workspace #staff-timeline-title::before { content: ""; display: inline-block; vertical-align: -.05em; width: 4px; height: .8em; margin-right: 10px; border-radius: var(--radius-pill); background: var(--gradient-violet); }
+.manager-workspace #actions-title::before { background: var(--gradient-coral); }
+.manager-workspace #staff-timeline-title::before { background: var(--gradient-orange); }
+.manager-workspace .message-success > .icon { color: var(--semantic-success); }
+.manager-workspace .manager-section-heading { margin-bottom: 20px; }
+.manager-workspace .manager-section-heading h2 { margin-bottom: 10px; font-size: 32px; }
+.manager-workspace .manager-section-heading p { margin: 0; font-size: 18px; }
+.manager-workspace .manager-filter { display: grid; grid-template-columns: minmax(0,1.4fr) minmax(0,1fr) auto; align-items: end; gap: 15px; padding: 25px; border-radius: var(--radius-xl); background: var(--surface-2); }
+.manager-workspace .manager-filter > div { min-width: 0; }
+.manager-workspace .manager-filter label { display: block; margin-bottom: 10px; }
+.manager-workspace .manager-filter input, .manager-workspace .manager-filter select { width: 100%; color: var(--ink); background: var(--surface-1); border: 1px solid var(--hairline); border-radius: var(--radius-md); padding: 10px 15px; }
+.manager-workspace .manager-filter .search-input-wrap input { padding-left: 45px; }
+.manager-workspace .manager-filter input::placeholder { color: var(--ink-muted); opacity: 1; }
+.manager-workspace .search-input-wrap > .icon { top: 16px; }
+.manager-workspace .manager-results { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 20px; min-height: 65px; margin-block: 10px; }
+.manager-workspace .manager-results p { margin: 0; color: var(--ink-muted); font-size: 15px; }
+.manager-workspace .manager-results .text-link { padding-inline: 0; font-size: 15px; }
+.manager-workspace .manager-report-list { list-style: none; display: grid; gap: 15px; padding: 0; margin: 0; }
+.manager-workspace .manager-report { display: grid; grid-template-columns: minmax(0,1fr) minmax(200px,.36fr); align-items: center; gap: 30px; padding: 30px; border: 1px solid var(--hairline); border-radius: var(--radius-xl); background: var(--surface-1); }
+.manager-workspace .manager-report-main { min-width: 0; }
+.manager-workspace .manager-report-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 15px; margin-bottom: 15px; }
+.manager-workspace .manager-report-top .case-reference { margin: 0; }
+.manager-workspace .manager-report h3 { margin-bottom: 10px; font-size: 24px; overflow-wrap: anywhere; }
+.manager-workspace .manager-report-description { margin-bottom: 20px; font-size: 18px; overflow-wrap: anywhere; }
+.manager-workspace .manager-report-meta { display: flex; flex-wrap: wrap; gap: 10px 30px; margin: 0; }
+.manager-workspace .manager-report-meta div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.manager-workspace .manager-report-meta dt { color: var(--ink-muted); font-size: 15px; }
+.manager-workspace .manager-report-meta dd { margin: 0; font-size: 15px; }
+.manager-workspace .manager-report-next { display: flex; flex-direction: column; align-items: stretch; gap: 15px; padding-left: 30px; border-left: 1px solid var(--hairline); }
+.manager-workspace .manager-report-next p { margin: 0; font-size: 15px; color: var(--ink); }
+.manager-workspace .manager-report-next .button-secondary { background: var(--surface-2); }
+.manager-workspace .manager-empty { padding: 40px 30px; border-radius: var(--radius-xl); background: var(--surface-1); }
+.manager-workspace .manager-empty p { font-size: 18px; }
+.manager-workspace .manager-secondary-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 15px 30px; padding-top: 30px; }
+.manager-workspace .manager-secondary-tools .text-link { padding-inline: 0; }
+.manager-workspace .planned-link { min-height: 50px; font-size: 18px; }
+.manager-workspace .planned-badge { font-size: 13px; }
+.manager-workspace .manager-demo-note { display: flex; align-items: flex-start; gap: 15px; margin-top: 25px; padding: 20px 25px; border-radius: var(--radius-lg); background: var(--surface-1); }
+.manager-workspace .manager-demo-note .icon { margin-top: 2px; }
+.manager-workspace .manager-demo-note p { margin: 0; font-size: 15px; color: var(--ink); }
+
+/* Read the report, complete one form, then inspect secondary history.
+   DOM order is the mobile reading order; no CSS order or JS wizard is used. */
+.manager-workspace .manager-case-layout { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); align-items: start; gap: 25px; margin-bottom: 25px; }
+.manager-workspace .manager-case-layout > section { min-width: 0; margin: 0; padding: 30px; }
+.manager-workspace .manager-heading p.manager-case-location { font-size: 24px; }
+.manager-workspace .manager-case-reading { background: var(--surface-1); }
+.manager-workspace .manager-spotlight.manager-spotlight-orange { background-color: var(--gradient-orange); background-image: radial-gradient(ellipse at 100% 0%, var(--gradient-coral) 0%, transparent 70%), linear-gradient(135deg, var(--gradient-orange), var(--gradient-coral)); }
+.manager-workspace .manager-case-layout > .manager-spotlight { padding: 15px; }
+.manager-workspace .manager-case-reading > .manager-spotlight-copy { padding: 20px; }
+.manager-workspace .manager-case-date { margin-bottom: 25px; color: var(--ink-muted); font-size: 15px; }
+.manager-workspace .report-description { font-size: 18px; line-height: 1.4; }
+.manager-workspace .meta-line { font-size: 15px; }
+.manager-workspace .manager-reading-note { padding-top: 20px; margin-top: 20px; border-top: 1px solid var(--hairline); font-size: 18px; }
+.manager-workspace .manager-assignment { background: var(--surface-2); }
+.manager-workspace .manager-assignment > p { margin-bottom: 25px; }
+.manager-workspace .manager-form-group { min-width: 0; margin: 0 0 25px; padding: 0; border: 0; }
+.manager-workspace .manager-form-group + .manager-form-group { padding-top: 25px; border-top: 1px solid var(--hairline); }
+.manager-workspace .manager-form-group legend { float: left; width: 100%; margin-bottom: 20px; padding: 0; font-size: 22px; font-weight: 500; letter-spacing: -.01em; }
+.manager-workspace .manager-form-group legend + * { clear: both; }
+.manager-workspace .manager-form-group .form-field { margin-bottom: 25px; }
+.manager-workspace .manager-form-group .form-field:last-child { margin-bottom: 0; }
+.manager-workspace .manager-form-group textarea { min-height: 150px; }
+.manager-workspace .optional-fields summary { min-height: 50px; font-size: 18px; padding-block: 15px; }
+.manager-workspace .optional-fields > div { padding-top: 15px; }
+.manager-workspace .manager-save { padding: 25px; background: var(--surface-1); border-radius: var(--radius-lg); }
+.manager-workspace .manager-save h3 { font-size: 24px; }
+.manager-workspace .manager-save p { font-size: 15px; margin-bottom: 20px; }
+.manager-workspace .manager-next-step > p { font-size: 18px; }
+.manager-workspace .manager-next-step .button { background: var(--surface-2); }
+.manager-workspace .manager-important { padding: 20px; background: var(--surface-2); border-radius: var(--radius-md); }
+.manager-workspace .manager-saved-data { margin-bottom: 25px; overflow: hidden; }
+.manager-workspace .manager-saved-data > summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; min-height: 65px; padding: 20px 30px; font-size: 24px; font-weight: 500; list-style: none; }
+.manager-workspace .manager-saved-data > summary::-webkit-details-marker { display: none; }
+.manager-workspace .manager-disclosure-label { color: var(--ink-muted); font-size: 15px; font-weight: 400; }
+.manager-workspace .manager-saved-data[open] > summary { border-bottom: 1px solid var(--hairline); }
+.manager-workspace .manager-saved-data > div { padding: 25px 30px; }
+.manager-workspace .handling-details dt, .manager-workspace .action-record-header time { font-size: 15px; }
+.manager-workspace .handling-details dd, .manager-workspace .internal-note p, .manager-workspace .action-record > p, .manager-workspace .action-blocker p { font-size: 18px; }
+.manager-workspace .manager-records, .manager-workspace .manager-history { margin-bottom: 25px; padding: 30px; }
+.manager-workspace .action-record-header strong { font-size: 18px; }
+.manager-workspace .event-heading h3 { font-size: 18px; }
+.manager-workspace .event-heading time, .manager-workspace .timeline-internal-note h4 { font-size: 15px; }
+.manager-workspace .event-content p, .manager-workspace .timeline-internal-note p { font-size: 18px; line-height: 1.4; }
+.manager-workspace .case-removal-section { margin-top: 40px; }
+.manager-workspace .case-removal-section p { font-size: 18px; }
+
+.manager-workspace .trash-description, .manager-workspace .trash-reason p, .manager-workspace .deletion-description p, .manager-workspace .deletion-explanation, .manager-workspace .trash-card-footer p { font-size: 18px; line-height: 1.4; }
+.manager-workspace .trash-metadata dt, .manager-workspace .trash-status > span:first-child, .manager-workspace .deletion-summary-details dt { font-size: 15px; }
+.manager-workspace .trash-metadata dd, .manager-workspace .deletion-summary-details dd { font-size: 18px; }
+.manager-workspace .filter-form label { font-size: 18px; }
+.manager-workspace .session-identity, .manager-workspace .session-username, .manager-workspace .role-badge, .manager-workspace .logout-button { font-size: 15px; }
+.manager-workspace .page-heading p:not(.eyebrow) { font-size: 18px; }
+
+@media (max-width: 1199px) {
+  .manager-workspace .manager-priority { grid-template-columns: minmax(0,1fr); }
+  .manager-workspace .manager-priority .button { max-width: none; justify-self: start; }
+  .manager-workspace .manager-filter { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  .manager-workspace .manager-filter .manager-search { grid-column: 1 / -1; }
+  .manager-workspace .manager-report { grid-template-columns: minmax(0,1fr) minmax(200px,.5fr); gap: 20px; }
+  .manager-workspace .manager-report-next { padding-left: 20px; }
+}
+@media (max-width: 809px) {
+  .manager-workspace .manager-priority.manager-spotlight > .button { margin: 0 10px 10px; justify-self: stretch; width: auto; }
+  .manager-workspace .manager-toolbar { align-items: flex-start; }
+  .manager-workspace .manager-toolbar .quiet-badge { align-self: flex-start; }
+  .manager-workspace .manager-metrics { display: flex; flex-direction: column; gap: 0; }
+  .manager-workspace .manager-metrics > div { width: 100%; flex-direction: row; align-items: center; }
+  .manager-workspace .manager-metrics > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--hairline); }
+  .manager-workspace .manager-case-layout { grid-template-columns: minmax(0,1fr); }
+  .manager-workspace .manager-case-layout > section, .manager-workspace .manager-records, .manager-workspace .manager-history { padding: 25px; }
+  .manager-workspace h1 { font-size: 32px; }
+  .manager-workspace .manager-overview { grid-template-columns: minmax(0,1fr); gap: 15px; margin-bottom: 30px; }
+  .manager-workspace .manager-priority, .manager-workspace .manager-metrics { padding: 20px; }
+  .manager-workspace .manager-priority { gap: 15px; }
+  .manager-workspace .manager-metrics > div { padding-block: 10px; }
+  .manager-workspace .manager-report { grid-template-columns: minmax(0,1fr); gap: 20px; padding: 25px; }
+  .manager-workspace .manager-report-next { padding: 20px 0 0; border-left: 0; border-top: 1px solid var(--hairline); }
+  .manager-workspace .manager-report-next .button { width: 100%; }
+  .manager-workspace .manager-heading { flex-direction: column; gap: 15px; }
+  .manager-workspace .manager-navigation { margin-bottom: 25px; }
+}
+@media (max-width: 480px) {
+  .manager-workspace .manager-case-layout > section, .manager-workspace .manager-records, .manager-workspace .manager-history { padding: 20px; }
+  .manager-workspace .manager-saved-data > summary { padding: 20px; }
+  .manager-workspace .manager-saved-data > div { padding: 20px; }
+  .manager-workspace .manager-save { padding: 20px; }
+  .manager-workspace .manager-navigation { gap: 8px; }
+  .manager-workspace .manager-navigation a { padding-inline: 15px; font-size: 15px; }
+  .manager-workspace .manager-navigation .icon { display: none; }
+  .manager-workspace .manager-filter { grid-template-columns: minmax(0,1fr); padding: 20px; }
+  .manager-workspace .manager-filter .manager-search { grid-column: auto; }
+  .manager-workspace .manager-filter .button { width: 100%; }
+  .manager-workspace .manager-report { padding: 20px; }
+  .manager-workspace .manager-metrics dt { font-size: 15px; }
+  .manager-workspace .manager-priority .button { width: 100%; }
+  .manager-workspace .manager-secondary-tools { align-items: flex-start; flex-direction: column; }
+  .manager-workspace .manager-demo-note { padding: 20px; }
+}
+@media print {
+  .manager-workspace .manager-navigation, .manager-workspace .manager-filter, .manager-workspace .manager-report-next, .manager-workspace .manager-secondary-tools { display: none; }
+  .manager-workspace .manager-report { display: block; break-inside: avoid; }
+}

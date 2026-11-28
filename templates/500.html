@@ -1,0 +1,3 @@
+{% extends 'base.html' %}
+{% block title %}Halaman belum dapat dimuat — AksesTuntas{% endblock %}
+{% block content %}<div class="site-container page-section error-page"><span class="error-number">500</span><span class="icon-tile icon-tile-large">{% include 'components/icon.html' with name='tool' %}</span><h1>Halaman belum dapat dimuat.</h1><p>Ada kendala saat memproses permintaan Anda. Coba kembali beberapa saat lagi. Jika sudah memiliki kode lacak, simpan kode tersebut.</p><div class="error-actions"><a class="button button-primary" href="{% url 'core:home' %}">Kembali ke beranda </a></div></div>{% endblock %}

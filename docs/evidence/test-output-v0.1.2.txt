@@ -1,0 +1,170 @@
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Found 27 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: messages, staticfiles
+  Apply all migrations: auth, contenttypes, core, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying core.0001_initial... OK
+  Applying sessions.0001_initial...test_csrf_is_required_for_public_login_logout_and_staff_mutations (core.tests.test_http_security.HttpPrivacyAndMutationTests.test_csrf_is_required_for_public_login_logout_and_staff_mutations) ... Forbidden (CSRF cookie not set.): /lapor/
+Forbidden (CSRF cookie not set.): /lacak/
+Forbidden (CSRF cookie not set.): /petugas/masuk/
+Forbidden (CSRF cookie not set.): /petugas/keluar/
+Forbidden (CSRF cookie not set.): /petugas/laporan/2feea202-1d90-43ee-a56f-67e9a8763c75/tugaskan/
+Forbidden (CSRF cookie not set.): /petugas/laporan/027e8dd6-aaec-4c79-9f6e-5235401a8022/mulai/
+Forbidden (CSRF cookie not set.): /petugas/laporan/a7c4a2f7-e54b-4d76-9160-6696c5fdd350/tindakan/
+ok
+test_get_requests_cannot_trigger_case_mutations_or_logout (core.tests.test_http_security.HttpPrivacyAndMutationTests.test_get_requests_cannot_trigger_case_mutations_or_logout) ... Method Not Allowed (GET): /petugas/laporan/855f8fcc-e445-49f2-b3bc-602843457bb9/tugaskan/
+Method Not Allowed (GET): /petugas/laporan/855f8fcc-e445-49f2-b3bc-602843457bb9/mulai/
+Method Not Allowed (GET): /petugas/laporan/855f8fcc-e445-49f2-b3bc-602843457bb9/tindakan/
+Method Not Allowed (GET): /petugas/keluar/
+ok
+test_non_ascii_submission_nonce_is_rejected_without_creating_a_case (core.tests.test_http_security.HttpPrivacyAndMutationTests.test_non_ascii_submission_nonce_is_rejected_without_creating_a_case) ... Bad Request: /lapor/
+ok
+test_public_status_never_renders_internal_notes_or_hashes (core.tests.test_http_security.HttpPrivacyAndMutationTests.test_public_status_never_renders_internal_notes_or_hashes) ... ok
+test_public_status_rejects_a_guessed_case_id_or_wrong_session_hash (core.tests.test_http_security.HttpPrivacyAndMutationTests.test_public_status_rejects_a_guessed_case_id_or_wrong_session_hash) ... ok
+test_replayed_submission_nonce_does_not_duplicate_a_report (core.tests.test_http_security.HttpPrivacyAndMutationTests.test_replayed_submission_nonce_does_not_duplicate_a_report) ... ok
+test_report_and_private_tracking_round_trip_never_persist_the_raw_secret (core.tests.test_http_security.HttpPrivacyAndMutationTests.test_report_and_private_tracking_round_trip_never_persist_the_raw_secret) ... ok
+test_report_rejects_missing_short_oversized_inactive_and_foreign_inputs (core.tests.test_http_security.HttpPrivacyAndMutationTests.test_report_rejects_missing_short_oversized_inactive_and_foreign_inputs) ... Bad Request: /lapor/
+Bad Request: /lapor/
+Bad Request: /lapor/
+Bad Request: /lapor/
+Bad Request: /lapor/
+Bad Request: /lapor/
+Bad Request: /lapor/
+Bad Request: /lapor/
+ok
+test_staff_http_workflow_ignores_spoofed_resolution_and_facility_fields (core.tests.test_http_security.HttpPrivacyAndMutationTests.test_staff_http_workflow_ignores_spoofed_resolution_and_facility_fields) ... ok
+test_unknown_tracking_codes_do_not_expose_case_details_or_grant_access (core.tests.test_http_security.HttpPrivacyAndMutationTests.test_unknown_tracking_codes_do_not_expose_case_details_or_grant_access) ... Bad Request: /lacak/
+Bad Request: /lacak/
+Bad Request: /lacak/
+ok
+test_anonymous_and_profileless_accounts_cannot_access_staff_cases (core.tests.test_permissions.RoleAndFacilityPermissionTests.test_anonymous_and_profileless_accounts_cannot_access_staff_cases) ... Forbidden (Permission denied): /petugas/
+Traceback (most recent call last):
+  File "/workspace/scratch/5368a77ed419/akses_tuntas/core/services.py", line 42, in get_profile
+    return actor.staff_profile
+           ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/5368a77ed419/akses_tuntas/.venv/lib/python3.12/site-packages/django/utils/functional.py", line 253, in inner
+    return func(_wrapped, *args)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/5368a77ed419/akses_tuntas/.venv/lib/python3.12/site-packages/django/db/models/fields/related_descriptors.py", line 534, in __get__
+    raise self.RelatedObjectDoesNotExist(
+django.contrib.auth.models.User.staff_profile.RelatedObjectDoesNotExist: User has no staff_profile.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/5368a77ed419/akses_tuntas/.venv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/5368a77ed419/akses_tuntas/.venv/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/5368a77ed419/akses_tuntas/.venv/lib/python3.12/site-packages/django/views/decorators/cache.py", line 80, in _view_wrapper
+    response = view_func(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/5368a77ed419/akses_tuntas/.venv/lib/python3.12/site-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/5368a77ed419/akses_tuntas/.venv/lib/python3.12/site-packages/django/views/decorators/http.py", line 64, in inner
+    return func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/5368a77ed419/akses_tuntas/core/views.py", line 159, in dashboard
+    cases = visible_cases(request.user)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/5368a77ed419/akses_tuntas/core/services.py", line 48, in visible_cases
+    profile = get_profile(actor)
+              ^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/5368a77ed419/akses_tuntas/core/services.py", line 44, in get_profile
+    raise PermissionDenied("Akun ini belum memiliki akses fasilitas.")
+django.core.exceptions.PermissionDenied: Akun ini belum memiliki akses fasilitas.
+Forbidden (Permission denied): /petugas/laporan/ed8e9cb6-8311-4aef-bf5f-c4e2f4d35c47/
+Traceback (most recent call last):
+  File "/workspace/scratch/5368a77ed419/akses_tuntas/core/services.py", line 42, in get_profile
+    return actor.staff_profile
+           ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/5368a77ed419/akses_tuntas/.venv/lib/python3.12/site-packages/django/utils/functional.py", line 253, in inner
+    return func(_wrapped, *args)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/5368a77ed419/akses_tuntas/.venv/lib/python3.12/site-packages/django/db/models/fields/related_descriptors.py", line 534, in __get__
+    raise self.RelatedObjectDoesNotExist(
+django.contrib.auth.models.User.staff_profile.RelatedObjectDoesNotExist: User has no staff_profile.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/5368a77ed419/akses_tuntas/.venv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/5368a77ed419/akses_tuntas/.venv/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/5368a77ed419/akses_tuntas/.venv/lib/python3.12/site-packages/django/views/decorators/cache.py", line 80, in _view_wrapper
+    response = view_func(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/5368a77ed419/akses_tuntas/.venv/lib/python3.12/site-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/5368a77ed419/akses_tuntas/.venv/lib/python3.12/site-packages/django/views/decorators/http.py", line 64, in inner
+    return func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/5368a77ed419/akses_tuntas/core/views.py", line 197, in case_detail
+    case = get_object_or_404(visible_cases(request.user), pk=pk)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/5368a77ed419/akses_tuntas/core/services.py", line 48, in visible_cases
+    profile = get_profile(actor)
+              ^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/5368a77ed419/akses_tuntas/core/services.py", line 44, in get_profile
+    raise PermissionDenied("Akun ini belum memiliki akses fasilitas.")
+django.core.exceptions.PermissionDenied: Akun ini belum memiliki akses fasilitas.
+ok
+test_assignments_reject_foreign_facility_wrong_role_and_inactive_targets (core.tests.test_permissions.RoleAndFacilityPermissionTests.test_assignments_reject_foreign_facility_wrong_role_and_inactive_targets) ... ok
+test_checker_reads_only_designated_cases_and_has_no_transition_controls (core.tests.test_permissions.RoleAndFacilityPermissionTests.test_checker_reads_only_designated_cases_and_has_no_transition_controls) ... Not Found: /petugas/laporan/3a590314-956b-4977-a100-6ceeda2acc7d/
+Not Found: /petugas/laporan/e7c0085b-3108-4fec-89d5-4fd50a6fe6b4/
+ok
+test_manager_dashboard_detail_and_writes_are_scoped_to_the_facility (core.tests.test_permissions.RoleAndFacilityPermissionTests.test_manager_dashboard_detail_and_writes_are_scoped_to_the_facility) ... Not Found: /petugas/laporan/a5cd3742-0b75-4b9c-88a0-0f111dfdbb7f/
+Not Found: /petugas/laporan/a5cd3742-0b75-4b9c-88a0-0f111dfdbb7f/tugaskan/
+ok
+test_only_an_active_same_facility_manager_can_assign (core.tests.test_permissions.RoleAndFacilityPermissionTests.test_only_an_active_same_facility_manager_can_assign) ... ok
+test_only_the_active_assigned_worker_can_record_action (core.tests.test_permissions.RoleAndFacilityPermissionTests.test_only_the_active_assigned_worker_can_record_action) ... ok
+test_only_the_active_assigned_worker_can_start (core.tests.test_permissions.RoleAndFacilityPermissionTests.test_only_the_active_assigned_worker_can_start) ... ok
+test_worker_cannot_read_or_start_other_workers_unassigned_or_foreign_cases (core.tests.test_permissions.RoleAndFacilityPermissionTests.test_worker_cannot_read_or_start_other_workers_unassigned_or_foreign_cases) ... Not Found: /petugas/laporan/f86ea61a-6439-4de6-860a-6794292be063/
+Not Found: /petugas/laporan/f86ea61a-6439-4de6-860a-6794292be063/mulai/
+Not Found: /petugas/laporan/01ab4edc-190e-4151-a54e-d493b5fd6408/
+Not Found: /petugas/laporan/01ab4edc-190e-4151-a54e-d493b5fd6408/mulai/
+Not Found: /petugas/laporan/2edd1cc2-e25e-423c-b185-9114788f72fb/
+Not Found: /petugas/laporan/2edd1cc2-e25e-423c-b185-9114788f72fb/mulai/
+ok
+test_seed_rerun_preserves_working_records_passwords_and_unrelated_data (core.tests.test_seed_demo.SeedDemoSafetyTests.test_seed_rerun_preserves_working_records_passwords_and_unrelated_data) ... ok
+test_action_cannot_bypass_start (core.tests.test_workflow.WorkflowInvariantTests.test_action_cannot_bypass_start) ... ok
+test_assignment_cannot_replace_a_case_already_being_handled (core.tests.test_workflow.WorkflowInvariantTests.test_assignment_cannot_replace_a_case_already_being_handled) ... ok
+test_awaiting_check_cannot_restart_repeat_action_or_close_via_existing_services (core.tests.test_workflow.WorkflowInvariantTests.test_awaiting_check_cannot_restart_repeat_action_or_close_via_existing_services) ... ok
+test_complete_supported_workflow_stops_at_awaiting_check_with_an_audit_trail (core.tests.test_workflow.WorkflowInvariantTests.test_complete_supported_workflow_stops_at_awaiting_check_with_an_audit_trail) ... ok
+test_invalid_descriptions_do_not_create_partial_cases_or_audit_events (core.tests.test_workflow.WorkflowInvariantTests.test_invalid_descriptions_do_not_create_partial_cases_or_audit_events) ... ok
+test_invalid_plans_actions_and_barrier_type_leave_records_unchanged (core.tests.test_workflow.WorkflowInvariantTests.test_invalid_plans_actions_and_barrier_type_leave_records_unchanged) ... ok
+test_public_snapshot_and_lookup_exclude_private_staff_data_and_secrets (core.tests.test_workflow.WorkflowInvariantTests.test_public_snapshot_and_lookup_exclude_private_staff_data_and_secrets) ... ok
+test_stale_versions_are_rejected_atomically_at_every_write_transition (core.tests.test_workflow.WorkflowInvariantTests.test_stale_versions_are_rejected_atomically_at_every_write_transition) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.429s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+ OK
+System check identified no issues (0 silenced).

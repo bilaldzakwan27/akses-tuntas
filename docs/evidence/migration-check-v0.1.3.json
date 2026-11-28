@@ -1,0 +1,18 @@
+{
+  "time_utc": "2026-11-27T04:09:22.076163+00:00",
+  "release": "0.1.3",
+  "migration": "core.0002_report_trash",
+  "backup_created_before_migration": true,
+  "existing_domain_unchanged": true,
+  "counts": {
+    "case_count": 6,
+    "action_count": 1,
+    "event_count": 13,
+    "facility_count": 1,
+    "location_count": 5,
+    "account_count": 3
+  },
+  "existing_cases_all_active": true,
+  "existing_audit_notes_default_empty": true,
+  "scope": "Local SQLite upgrade only; no existing report deleted or restored."
+}

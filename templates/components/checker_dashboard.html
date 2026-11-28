@@ -1,0 +1,11 @@
+<div class="site-container page-section checker-dashboard">
+  <header class="role-heading"><div><p class="eyebrow">Pemeriksa yang ditunjuk</p><h1>Bahan pemeriksaan</h1><p>Telaah tindakan petugas dan kendala dari laporan yang menunjuk Anda.</p></div><span class="quiet-badge">Hanya baca · Demo</span></header>
+  <section class="role-overview" aria-label="Ringkasan laporan dengan penunjukan Anda">
+    <div class="role-spotlight role-spotlight-orange"><div class="role-spotlight-copy"><p class="role-kicker">Antrean bahan pemeriksaan</p><h2>Menunggu pemeriksaan <span class="role-count">{{ stats.awaiting_check|default:0 }}</span></h2><p>Tindakan sudah tercatat. Baca catatan pekerjaan dan kendala yang tersisa.</p><a class="button button-primary" href="{% url 'core:dashboard' %}?status=awaiting_check#role-cases">Lihat bahan yang menunggu {% include 'components/icon.html' with name='arrow-right' %}</a></div></div>
+    <dl class="role-metrics"><div><dt>Ditunjuk kepada saya</dt><dd>{% include 'components/icon.html' with name='note' %}{{ stats.total|default:0 }}</dd><span>Termasuk laporan tanpa tindakan</span></div><div><dt>Tindakan belum dicatat</dt><dd>{% include 'components/icon.html' with name='tool' %}{{ stats.in_progress|default:0 }}</dd><span>Ditugaskan atau dikerjakan</span></div></dl>
+  </section>
+  <div class="role-demo-note">{% include 'components/icon.html' with name='info' %}<p><strong>Pencatatan hasil pemeriksaan belum tersedia di versi ini.</strong> Akses Anda hanya untuk membaca bahan, bukan menetapkan hasil. Laporan belum dinyatakan selesai.</p></div>
+  <nav class="role-queue-nav" aria-label="Pilih bahan pemeriksaan"><a href="{% url 'core:dashboard' %}?status=awaiting_check#role-cases" {% if current_status == 'awaiting_check' %}aria-current="page"{% endif %}>Menunggu pemeriksaan</a><a href="{% url 'core:dashboard' %}#role-cases" {% if not current_status %}aria-current="page"{% endif %}>Semua penunjukan saya</a></nav>
+  {% include 'components/role_case_queue.html' with is_checker=True %}
+  <div class="role-planned-feature">{% include 'components/planned_link.html' with feature_key='checker-outcome' label='Catat hasil pemeriksaan' %}</div>
+</div>

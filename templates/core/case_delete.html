@@ -1,0 +1,32 @@
+{% extends 'workspace_base.html' %}
+{% block title %}Pindahkan {{ case.reference }} ke Sampah — AksesTuntas{% endblock %}
+{% block body_class %}staff-page workspace-shell manager-workspace{% endblock %}
+{% block content %}
+<div class="site-container page-section deletion-page">
+
+  <a class="back-link" href="{% url 'core:case_detail' case.pk %}">Kembali ke laporan</a>
+  <header class="page-heading"><p class="eyebrow">Pengelola · Konfirmasi</p><h1>Pindahkan laporan ke Sampah?</h1><p>Periksa laporan dan tuliskan alasan sebelum melanjutkan.</p></header>
+
+  <section class="panel content-panel deletion-summary" aria-labelledby="deletion-summary-title">
+    <h2 id="deletion-summary-title">Laporan yang akan dipindahkan</h2>
+    <dl class="deletion-summary-details">
+      <div><dt>Nomor laporan</dt><dd class="mono">{{ case.reference }}</dd></div>
+      <div><dt>Area hambatan</dt><dd>{{ case.location.name }}</dd></div>
+      <div><dt>Status penanganan</dt><dd><span class="status-pill status-{{ case.status }}">{{ case.status_label }}</span></dd></div>
+    </dl>
+    <div class="deletion-description"><h3>Ringkasan hambatan</h3><p>{{ case.description|truncatechars:400|linebreaksbr }}</p></div>
+  </section>
+
+  <section class="panel form-panel deletion-form-panel" aria-labelledby="deletion-form-title">
+    <h2 id="deletion-form-title">Alasan pemindahan</h2>
+    <div class="deletion-explanation" id="deletion-effects"><span class="icon-tile icon-tile-sm">{% include 'components/icon.html' with name='info' %}</span><div><p>Selama berada di Sampah, laporan tidak tampil di daftar aktif dan tidak dapat dilacak melalui kode pribadi.</p><p>Status penanganan, tindakan, dan riwayat tetap disimpan. Pengelola dapat memulihkan laporan melalui halaman Sampah.</p></div></div>
+    <form method="post" action="{% url 'core:case_delete' case.pk %}" data-submit-form aria-describedby="deletion-effects">
+      {% csrf_token %}
+      {{ form.version }}
+      {% include 'components/form_errors.html' with form=form %}
+      {% include 'components/field.html' with field=form.reason label='Alasan memindahkan laporan' hint='Jelaskan alasannya dalam 3–500 karakter, misalnya laporan duplikat atau data uji. Alasan hanya terlihat di area petugas.' %}
+      <div class="form-actions deletion-actions"><button class="button button-danger" type="submit" data-submit-label="Memindahkan laporan…">Pindahkan ke Sampah</button><a class="button button-secondary" href="{% url 'core:case_detail' case.pk %}">Batal</a></div>
+    </form>
+  </section>
+</div>
+{% endblock %}

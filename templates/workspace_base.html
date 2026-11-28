@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block demo_theme_control %}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'core/workspace.css' %}?v=workspace-3">{% if staff_profile.role == 'worker' or staff_profile.role == 'checker' %}<link rel="stylesheet" href="{% static 'core/roles.css' %}?v=roles-2">{% endif %}{% endblock %}
+{% block navigation %}
+  {% include 'components/workspace_sidebar.html' %}
+  <div class="workspace-rail-tooltip" id="workspace-rail-tooltip" hidden aria-hidden="true"></div>
+  <header class="workspace-topbar" aria-label="Ruang kerja">
+    <div class="site-container workspace-topbar-inner">
+      <button class="button button-secondary workspace-menu-toggle" type="button" aria-controls="workspace-sidebar" aria-expanded="false" hidden>{% include 'components/icon.html' with name='list' %}Menu kerja</button>
+      <button class="button button-secondary workspace-collapse-toggle" type="button" data-workspace-collapse aria-controls="workspace-sidebar" aria-expanded="true" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m8-11-3 3 3 3"/></svg><span class="workspace-collapse-label">Ringkaskan sidebar</span></button>
+      <div><strong>{% if staff_profile.role == 'manager' %}Ruang pengelola{% elif staff_profile.role == 'worker' %}Ruang petugas{% elif staff_profile.role == 'checker' %}Ruang pemeriksa{% else %}Ruang kerja{% endif %}</strong><span>{{ facility.name|default:staff_profile.facility.name }}</span></div>
+      {% include 'components/theme_toggle.html' %}
+    </div>
+  </header>
+{% endblock %}
+{% block footer %}<footer class="workspace-footer"><div class="site-container">AksesTuntas <span aria-hidden="true">·</span> Prototipe demonstrasi dengan data sintetis</div></footer>{% endblock %}
+{% block extra_js %}<script src="{% static 'core/workspace.js' %}?v=workspace-2" defer></script>{% endblock %}

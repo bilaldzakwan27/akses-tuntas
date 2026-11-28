@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}{{ public_case.reference }} — AksesTuntas{% endblock %}
+{% block content %}
+<div class="site-container page-section">
+  <a class="back-link" href="{% url 'core:track' %}"> Lacak laporan lain</a>
+  <header class="page-heading heading-with-status"><div><p class="eyebrow">Laporan <span class="mono">{{ public_case.reference }}</span></p><h1>Perkembangan laporan</h1><p>{% include 'components/icon.html' with name='pin' %} {{ public_case.location_name }}</p></div><span class="status-pill status-pill-lg status-{{ public_case.status }}">{{ public_case.status_label }}</span></header>
+
+  <section class="panel progress-panel" aria-labelledby="progress-title">
+    <h2 class="visually-hidden" id="progress-title">Tahap penanganan laporan</h2>
+    <ol class="stage-progress">
+      <li class="status-received {% if public_case.stage == 1 %}is-current{% elif public_case.stage > 1 %}is-complete{% endif %}" {% if public_case.stage == 1 %}aria-current="step"{% endif %}><span class="stage-number">1</span><span>Diterima</span></li>
+      <li class="status-assigned {% if public_case.stage == 2 %}is-current{% elif public_case.stage > 2 %}is-complete{% endif %}" {% if public_case.stage == 2 %}aria-current="step"{% endif %}><span class="stage-number">2</span><span>Ditugaskan</span></li>
+      <li class="status-in_progress {% if public_case.stage == 3 %}is-current{% elif public_case.stage > 3 %}is-complete{% endif %}" {% if public_case.stage == 3 %}aria-current="step"{% endif %}><span class="stage-number">3</span><span>Dikerjakan</span></li>
+      <li class="status-awaiting_check {% if public_case.stage == 4 %}is-current{% endif %}" {% if public_case.stage == 4 %}aria-current="step"{% endif %}><span class="stage-number">4</span><span>Menunggu pemeriksaan</span></li>
+    </ol>
+    <div class="progress-explanation">{% include 'components/icon.html' with name='info' %}<p>{% if public_case.status == 'received' %}Laporan sudah tercatat. Pengelola akan menentukan petugas dan rencana tindakan.{% elif public_case.status == 'assigned' %}Petugas sudah ditugaskan. Laporan menunggu dimulainya penanganan.{% elif public_case.status == 'in_progress' %}Petugas telah memulai penanganan. Tindakan akan muncul di riwayat setelah dicatat.{% else %}Tindakan sudah dicatat. Hasilnya belum diperiksa, sehingga laporan belum dinyatakan terselesaikan.{% endif %}</p></div>
+  </section>
+
+  <div class="detail-layout">
+    <div class="detail-main">
+      <section class="panel content-panel" aria-labelledby="description-title"><div class="section-title"><span class="icon-tile icon-tile-sm">{% include 'components/icon.html' with name='note' %}</span><h2 id="description-title">Hambatan yang dilaporkan</h2></div><p class="report-description">{{ public_case.description|linebreaksbr }}</p><div class="meta-line"><span>Dilaporkan</span><time datetime="{{ public_case.created_at|date:'c' }}">{{ public_case.created_at|date:'j M Y, H.i' }}</time></div></section>
+      <section class="panel content-panel" aria-labelledby="timeline-title"><div class="section-title"><span class="icon-tile icon-tile-sm">{% include 'components/icon.html' with name='clock' %}</span><h2 id="timeline-title">Riwayat laporan</h2></div>{% include 'components/timeline.html' with events=events %}</section>
+    </div>
+    <aside class="detail-aside">
+      <section class="panel content-panel" aria-labelledby="plan-title"><h2 id="plan-title">Rencana tindak lanjut</h2>{% if public_case.action_plan %}<p class="body-copy">{{ public_case.action_plan|linebreaksbr }}</p>{% else %}<p class="muted body-copy">Belum ada rencana yang dicatat oleh pengelola.</p>{% endif %}{% if public_case.blocker_note %}<div class="blocker-box"><h3>{% include 'components/icon.html' with name='alert' %} Kendala yang masih ada</h3><p>{{ public_case.blocker_note|linebreaksbr }}</p></div>{% endif %}<div class="meta-stack"><span>Terakhir diperbarui</span><time datetime="{{ public_case.updated_at|date:'c' }}">{{ public_case.updated_at|date:'j M Y, H.i' }}</time></div></section>
+      <div class="aside-note info-card">{% include 'components/icon.html' with name='info' %}<div><h3>Tentang pemeriksaan</h3><p>Pemeriksaan hasil belum tersedia pada demo ini. Catatan tindakan bukan sertifikasi aksesibilitas dan tidak menyatakan seluruh gedung telah aksesibel.</p></div></div>
+      <p class="privacy-caption">{% include 'components/icon.html' with name='lock' %} Halaman ini hanya menampilkan informasi yang dapat dilihat pelapor.</p>
+    </aside>
+  </div>
+</div>
+{% endblock %}

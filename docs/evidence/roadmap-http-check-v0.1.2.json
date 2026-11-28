@@ -1,0 +1,12 @@
+{
+  "time_utc": "2026-11-27T03:49:12.396796+00:00",
+  "release": "0.1.2",
+  "method": "Django Client with setup_test_environment; no submitted reports or authentication",
+  "path": "/rencana/",
+  "get_status": 200,
+  "post_status": 405,
+  "post_allow": "GET",
+  "get_cache_control": "max-age=0, no-cache, no-store, must-revalidate, private",
+  "catalog_entries": 7,
+  "catalog_fields_are_only_public_plan_text": true
+}

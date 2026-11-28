@@ -1,0 +1,92 @@
+[
+  {
+    "username": "demo_pengelola",
+    "dashboard_http": 200,
+    "heading": "Kelola laporan fasilitas",
+    "username_visible": true,
+    "detail_actions": [
+      {
+        "status": "assigned",
+        "http": 200,
+        "buttons": [
+          "Keluar",
+          "Simpan penugasan"
+        ]
+      },
+      {
+        "status": "in_progress",
+        "http": 200,
+        "buttons": [
+          "Keluar"
+        ]
+      },
+      {
+        "status": "awaiting_check",
+        "http": 200,
+        "buttons": [
+          "Keluar"
+        ]
+      }
+    ]
+  },
+  {
+    "username": "demo_petugas",
+    "dashboard_http": 200,
+    "heading": "Tugas saya",
+    "username_visible": true,
+    "detail_actions": [
+      {
+        "status": "assigned",
+        "http": 200,
+        "buttons": [
+          "Keluar",
+          "Mulai penanganan"
+        ]
+      },
+      {
+        "status": "in_progress",
+        "http": 200,
+        "buttons": [
+          "Keluar",
+          "Simpan tindakan"
+        ]
+      },
+      {
+        "status": "awaiting_check",
+        "http": 200,
+        "buttons": [
+          "Keluar"
+        ]
+      }
+    ]
+  },
+  {
+    "username": "demo_pemeriksa",
+    "dashboard_http": 200,
+    "heading": "Antrean pemeriksaan",
+    "username_visible": true,
+    "detail_actions": [
+      {
+        "status": "assigned",
+        "http": 200,
+        "buttons": [
+          "Keluar"
+        ]
+      },
+      {
+        "status": "in_progress",
+        "http": 200,
+        "buttons": [
+          "Keluar"
+        ]
+      },
+      {
+        "status": "awaiting_check",
+        "http": 200,
+        "buttons": [
+          "Keluar"
+        ]
+      }
+    ]
+  }
+]

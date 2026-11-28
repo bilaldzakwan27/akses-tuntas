@@ -1,0 +1,3 @@
+{% extends 'base.html' %}
+{% block title %}Halaman tidak ditemukan — AksesTuntas{% endblock %}
+{% block content %}<div class="site-container page-section error-page"><span class="error-number">404</span><span class="icon-tile icon-tile-large">{% include 'components/icon.html' with name='search' %}</span><h1>Halaman ini tidak ditemukan.</h1><p>Tautannya mungkin tidak lengkap atau halaman sudah tidak tersedia. Anda tetap dapat melacak laporan dengan kode pribadi.</p><div class="error-actions"><a class="button button-primary" href="{% url 'core:track' %}">Lacak laporan </a><a class="text-link" href="{% url 'core:home' %}">Kembali ke beranda</a></div></div>{% endblock %}

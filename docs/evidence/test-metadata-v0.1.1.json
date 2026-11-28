@@ -1,0 +1,10 @@
+{
+  "time_utc": "2026-11-27T02:48:06.409645+00:00",
+  "python": "3.12.14",
+  "django": "5.2.19",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "database": "SQLite",
+  "command": "python manage.py test core.tests --verbosity 2",
+  "exit_code": 0,
+  "release": "0.1.1"
+}

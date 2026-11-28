@@ -1,0 +1,54 @@
+/* Additional light adaptation requested for the dark-only Framer source.
+   Layout/typography/shapes stay shared. Neutral surfaces invert the anchors;
+   link/success tones darken only in light mode for readable contrast.
+   Gradient card anchors remain unchanged in both themes. */
+html.theme-changing, html.theme-changing *, html.theme-changing *::before, html.theme-changing *::after { transition: none !important; }
+:root[data-theme="light"] {
+  --primary: var(--inverse-ink);
+  --on-primary: var(--inverse-canvas);
+  --ink: var(--inverse-ink);
+  --ink-muted: #595959;
+  --canvas: var(--inverse-canvas);
+  --surface-1: #f5f5f5;
+  --surface-2: #eaeaea;
+  --hairline: #d4d4d4;
+  --hairline-soft: #e5e5e5;
+  --accent-blue: #0064b5;
+  --semantic-success: #166534;
+  --status-received-ink: #1d4ed8;
+  --status-received-surface: #eff6ff;
+  --status-received-edge: #bfdbfe;
+  --status-assigned-ink: #6d28d9;
+  --status-assigned-surface: #f5f3ff;
+  --status-assigned-edge: #ddd6fe;
+  --status-progress-ink: #9a3412;
+  --status-progress-surface: #fff7ed;
+  --status-progress-edge: #fed7aa;
+  --status-awaiting-ink: #a21caf;
+  --status-awaiting-surface: #fdf4ff;
+  --status-awaiting-edge: #f5d0fe;
+  color-scheme: light;
+}
+.theme-toggle { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: 44px; padding: 10px 15px; border: 0; border-radius: var(--radius-pill); background: var(--surface-2); color: var(--ink); font-size: 15px; line-height: 1.3; font-weight: 500; }
+.theme-toggle:hover { box-shadow: inset 0 0 0 1px var(--hairline); }
+.theme-toggle .icon { width: 20px; height: 20px; flex-basis: 20px; }
+.theme-toggle .theme-toggle-label { color: var(--ink); font-size: 15px; }
+.demo-banner-inner > .theme-toggle { margin-left: auto; }
+:root[data-theme="light"] :is(input,select,textarea):not(:focus) { border-color: #808080; }
+/* Decorative glyph variants retain the gradient family on light surfaces.
+   These do not recolor gradient card backgrounds or status-chip labels. */
+:root[data-theme="light"] .manager-metric-total dd > .icon,
+:root[data-theme="light"] .role-metrics dd > .icon,
+:root[data-theme="light"] .role-report > h2 .icon { color: #a52bbf; }
+:root[data-theme="light"] .manager-metric-progress dd > .icon,
+:root[data-theme="light"] .role-metrics > div + div dd > .icon,
+:root[data-theme="light"] .role-history > h2 .icon { color: #b94710; }
+:root[data-theme="light"] .manager-metric-awaiting dd > .icon,
+:root[data-theme="light"] .role-action-records > h2 .icon { color: #c7355a; }
+@media (max-width: 1199px) {
+  .theme-toggle { width: 44px; padding: 10px; }
+  .theme-toggle-label { display: none; }
+}
+@media (max-width: 480px) {
+  .workspace-topbar-inner > div > span { display: none; }
+}

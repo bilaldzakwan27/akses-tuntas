@@ -1,0 +1,17 @@
+{% if events %}
+  <p class="timeline-legend">Centang hijau: kejadian sudah tercatat. Sorotan: catatan terbaru, bukan penetapan laporan selesai.</p>
+  <ol class="event-timeline">
+    {% for event in events %}
+      <li class="event-item {% if forloop.last %}event-current{% else %}event-complete{% endif %}"{% if forloop.last %} aria-current="step"{% endif %}>
+        <span class="event-dot" aria-hidden="true">{% if forloop.last %}{% include 'components/icon.html' with name='clock' %}{% else %}{% include 'components/icon.html' with name='check' %}{% endif %}</span>
+        <details class="event-content responsive-disclosure" data-responsive-disclosure open>
+          <summary class="event-heading"><div class="event-title"><h3>{{ event.label }}</h3><span class="event-state">{% if forloop.last %}Terbaru{% else %}Tercatat{% endif %}</span></div><time datetime="{{ event.created_at|date:'c' }}">{{ event.created_at|date:'j M Y, H.i' }}</time></summary>
+          {% if event.public_note %}<p>{{ event.public_note|linebreaksbr }}</p>{% endif %}
+          {% if include_internal and event.internal_note %}<div class="timeline-internal-note"><h4>Catatan internal · Hanya petugas</h4><p>{{ event.internal_note|linebreaksbr }}</p></div>{% endif %}
+        </details>
+      </li>
+    {% endfor %}
+  </ol>
+{% else %}
+  <p class="empty-inline">Belum ada perubahan yang tercatat.</p>
+{% endif %}

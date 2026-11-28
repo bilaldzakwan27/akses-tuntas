@@ -1,0 +1,34 @@
+<div class="workspace-backdrop" data-workspace-backdrop hidden aria-hidden="true"></div>
+<aside class="workspace-sidebar" id="workspace-sidebar" aria-labelledby="workspace-nav-title">
+  <div class="workspace-sidebar-brand"><a class="brand" href="{% url 'core:dashboard' %}" aria-label="AksesTuntas, ruang kerja"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M7 24 16 8l9 16m-12-4 3 3 8-8" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>AksesTuntas</span></a><button class="button button-secondary workspace-close" type="button" data-workspace-close aria-label="Tutup menu kerja" hidden><span aria-hidden="true">×</span></button></div>
+  <div class="workspace-role"><p class="eyebrow">Ruang kerja</p><h2 id="workspace-nav-title">{% if staff_profile.role == 'manager' %}Pengelola{% elif staff_profile.role == 'worker' %}Petugas penanganan{% elif staff_profile.role == 'checker' %}Pemeriksa{% else %}Petugas{% endif %}</h2><p>{{ facility.name|default:staff_profile.facility.name }}</p></div>
+  <nav class="workspace-navigation" aria-label="Menu pekerjaan">
+    {% if staff_profile.role == 'manager' %}
+      <p class="workspace-nav-group">Kelola laporan</p>
+      <a class="workspace-nav-link" href="{% url 'core:dashboard' %}"{% if request.resolver_match.url_name != 'trash' and not current_status %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='list' %}<span>Semua laporan</span></a>
+      <a class="workspace-nav-link" href="{% url 'core:dashboard' %}?status=received"{% if current_status == 'received' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='users' %}<span>Perlu penugasan</span></a>
+      <a class="workspace-nav-link" href="{% url 'core:dashboard' %}?status=assigned"{% if current_status == 'assigned' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='user' %}<span>Sudah ditugaskan</span></a>
+      <a class="workspace-nav-link" href="{% url 'core:dashboard' %}?status=in_progress"{% if current_status == 'in_progress' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='tool' %}<span>Sedang ditangani</span></a>
+      <a class="workspace-nav-link" href="{% url 'core:dashboard' %}?status=awaiting_check"{% if current_status == 'awaiting_check' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='clock' %}<span>Menunggu pemeriksaan</span></a>
+      <p class="workspace-nav-group">Administrasi</p>
+      <a class="workspace-nav-link" href="{% url 'core:trash' %}"{% if request.resolver_match.url_name == 'trash' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='note' %}<span>Sampah laporan</span></a>
+      <div class="workspace-planned">{% include 'components/planned_link.html' with feature_key='area-management' label='Kelola area fasilitas' %}</div>
+    {% elif staff_profile.role == 'worker' %}
+      <p class="workspace-nav-group">Pekerjaan saya</p>
+      <a class="workspace-nav-link" href="{% url 'core:dashboard' %}"{% if not current_status %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='list' %}<span>Semua tugas saya</span></a>
+      <a class="workspace-nav-link" href="{% url 'core:dashboard' %}?status=assigned"{% if current_status == 'assigned' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='clock' %}<span>Belum dimulai</span></a>
+      <a class="workspace-nav-link" href="{% url 'core:dashboard' %}?status=in_progress"{% if current_status == 'in_progress' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='tool' %}<span>Sedang saya tangani</span></a>
+      <a class="workspace-nav-link" href="{% url 'core:dashboard' %}?status=awaiting_check"{% if current_status == 'awaiting_check' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='note' %}<span>Tindakan tercatat</span></a>
+      <p class="workspace-role-note">Mulai penanganan dan catat pekerjaan melalui tugas yang ditunjuk kepada Anda.</p>
+    {% elif staff_profile.role == 'checker' %}
+      <p class="workspace-nav-group">Bahan pemeriksaan</p>
+      <a class="workspace-nav-link" href="{% url 'core:dashboard' %}"{% if not current_status %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='list' %}<span>Semua penunjukan</span></a>
+      <a class="workspace-nav-link" href="{% url 'core:dashboard' %}?status=awaiting_check"{% if current_status == 'awaiting_check' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='note' %}<span>Siap ditinjau</span></a>
+      <a class="workspace-nav-link" href="{% url 'core:dashboard' %}?status=assigned"{% if current_status == 'assigned' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='clock' %}<span>Belum mulai ditangani</span></a>
+      <a class="workspace-nav-link" href="{% url 'core:dashboard' %}?status=in_progress"{% if current_status == 'in_progress' %} aria-current="page"{% endif %}>{% include 'components/icon.html' with name='tool' %}<span>Dalam penanganan</span></a>
+      <p class="workspace-role-note">Mode baca. Pencatatan hasil pemeriksaan belum tersedia di versi demo ini.</p>
+      <div class="workspace-planned">{% include 'components/planned_link.html' with feature_key='checker-outcome' label='Catat hasil pemeriksaan' %}</div>
+    {% endif %}
+  </nav>
+  <div class="workspace-account"><p class="workspace-nav-group">Akun aktif</p><strong>{{ request.user.get_full_name|default:request.user.username }}</strong><span class="mono workspace-account-name">{{ request.user.username }}</span><span class="role-badge">{% if staff_profile.role == 'manager' %}Pengelola{% elif staff_profile.role == 'worker' %}Petugas penanganan{% elif staff_profile.role == 'checker' %}Pemeriksa{% else %}Petugas{% endif %}</span><form method="post" action="{% url 'core:staff_logout' %}" class="logout-form">{% csrf_token %}<button class="button button-secondary" type="submit">{% include 'components/icon.html' with name='logout' %}<span class="workspace-sidebar-label">Keluar</span></button></form><a class="workspace-public-link" href="{% url 'core:home' %}"><span class="workspace-sidebar-label">Buka halaman publik</span> {% include 'components/icon.html' with name='arrow-right' %}</a></div>
+</aside>

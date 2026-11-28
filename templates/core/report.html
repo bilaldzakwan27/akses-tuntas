@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Laporkan hambatan — AksesTuntas{% endblock %}
+{% block content %}
+<div class="site-container page-section">
+  <a class="back-link" href="{% url 'core:home' %}"> Kembali ke beranda</a>
+  <header class="page-heading"><p class="eyebrow">Laporan baru</p><h1>Ada hambatan akses?</h1><p>Ceritakan kondisi yang Anda temui di {{ facility.name|default:'fasilitas demo' }}.</p></header>
+  <div class="form-layout">
+    <section class="panel form-panel" aria-labelledby="report-form-title">
+      <div class="panel-heading"><span class="icon-tile icon-tile-teal">{% include 'components/icon.html' with name='note' %}</span><div><h2 id="report-form-title">Detail hambatan</h2><p>Dua isian wajib dan satu foto opsional.</p></div></div>
+      <div class="current-facility"><div class="current-facility-label">{% include 'components/icon.html' with name='building' %}<div><span>Fasilitas saat ini</span><strong>{{ facility.name|default:'Fasilitas demo AksesTuntas' }}</strong></div></div>{% include 'components/planned_link.html' with feature_key='facilities' label='Pilih fasilitas lain' %}</div>
+      <form method="post" enctype="multipart/form-data" action="{% url 'core:report' %}" data-submit-form>
+        {% csrf_token %}
+        <input type="hidden" name="submission_nonce" value="{{ submission_nonce }}">
+        {% include 'components/form_errors.html' with form=form %}
+        {% include 'components/field.html' with field=form.location label='Area hambatan' hint='Pilih area yang benar-benar sesuai. Area yang belum ada dalam daftar belum dapat dilaporkan pada versi ini.' %}
+        <div class="field-planned-help">{% include 'components/planned_link.html' with feature_key='other-area' label='Tentang area yang belum tercantum' %}</div>
+        {% include 'components/field.html' with field=form.description label='Apa hambatannya?' hint='Sebutkan titik persis di area tersebut dan kondisi yang menghambat, misalnya jalur landai di sisi pintu utama tertutup barang.' %}
+        <div class="report-photo-field">
+          {% include 'components/field.html' with field=form.photo photo_upload=True %}
+          {% if form.errors %}<p class="field-hint">Jika sebelumnya memilih foto, pilih kembali atau lanjutkan tanpa foto. Area dan deskripsi tetap terisi.</p>{% endif %}
+          <div id="photo-preview-panel" hidden>
+            <img id="photo-preview" alt="Pratinjau foto yang Anda pilih">
+            <button type="button" class="button button-secondary" id="remove-photo">Hapus foto</button>
+          </div>
+          <p id="photo-feedback" role="status" aria-live="polite" class="field-hint"></p>
+        </div>
+        <div class="form-privacy">{% include 'components/icon.html' with name='shield' %}<p>Cukup jelaskan kondisi. Hindari nama, nomor identitas, atau informasi medis.</p></div>
+        <div class="form-actions"><button class="button button-primary" type="submit" data-submit-label="Mengirim laporan…">Kirim laporan </button><a class="text-link" href="{% url 'core:home' %}">Batal</a></div>
+      </form>
+    </section>
+    <aside class="form-aside" aria-label="Panduan pelaporan">
+      <div class="aside-card"><p class="eyebrow">Setelah dikirim</p><h2>Simpan kode lacak Anda.</h2><p>Kode akan ditampilkan satu kali. Gunakan kode tersebut untuk melihat rencana dan tindakan yang dicatat petugas.</p><div class="aside-icon">{% include 'components/icon.html' with name='key' %}</div></div>
+      <div class="aside-note">{% include 'components/icon.html' with name='info' %}<p>Tidak perlu akun atau informasi disabilitas. Foto bersifat opsional dan hanya dapat dilihat petugas yang berhak.</p></div>
+    </aside>
+  </div>
+</div>
+{% endblock %}

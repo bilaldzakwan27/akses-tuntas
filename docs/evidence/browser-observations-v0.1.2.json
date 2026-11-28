@@ -1,0 +1,53 @@
+{
+  "release": "0.1.2",
+  "record_type": "manually_recorded_browser_observations",
+  "automated_suite": false,
+  "observation_date": "2026-11-27",
+  "provenance": "Recorded from the coordinating agent's completed CUA browser observations; no new browser run was performed to create this record.",
+  "data": "synthetic only",
+  "observations": [
+    {
+      "page": "/",
+      "dialog_ids": [
+        "facilities",
+        "facility-registration",
+        "facility-qr"
+      ],
+      "observed": "Each opened the corresponding planned-feature description. Closing through Tutup/Kembali controls was observed. This does not assert every close control was tested on every dialog."
+    },
+    {
+      "page": "/",
+      "dialog_id": "facilities",
+      "observed": "Escape closed the dialog and restored focus to its trigger."
+    },
+    {
+      "page": "/lapor/",
+      "dialog_id": "other-area",
+      "observed": "The first click had no visible effect. The current page state was inspected and the issue recorded; one semantic retry on the intended link opened the dialog. Cause of the first result was not established."
+    },
+    {
+      "page": "/lapor/",
+      "dialog_id": "other-area",
+      "observed": "After Escape, selected location Jalur landai pintu utama and the synthetic description remained in the draft, the URL stayed /lapor/, and focus returned to the trigger link. No report was submitted."
+    },
+    {
+      "page": "/rencana/",
+      "observed": "Seven planned-feature entries were visible."
+    },
+    {
+      "page": "/rencana/#facility-registration",
+      "observed": "Following a dialog detail link navigated to this fragment and focused the corresponding section."
+    }
+  ],
+  "not_verified": [
+    "Browser interactions for all seven dialog types",
+    "JavaScript-disabled mode",
+    "Staff browser authentication or workflows",
+    "Complete keyboard focus-trap behavior",
+    "Mobile visual layout",
+    "Screen-reader accessibility",
+    "Consistency or cause of the first other-area click result"
+  ],
+  "report_submitted": false,
+  "research_limits": "No interviews, field research, user study, facility pilot, or impact evaluation."
+}

@@ -1,0 +1,22 @@
+{
+  "time_utc": "2026-11-27T03:52:19.220687+00:00",
+  "release": "0.1.2",
+  "method": "Compare local synthetic domain records before and after public informational-dialog browser checks",
+  "unchanged": true,
+  "counts_before": {
+    "case_count": 6,
+    "action_count": 1,
+    "event_count": 13,
+    "facility_count": 1,
+    "location_count": 5
+  },
+  "counts_after": {
+    "case_count": 6,
+    "action_count": 1,
+    "event_count": 13,
+    "facility_count": 1,
+    "location_count": 5
+  },
+  "case_status_version_updated_at_unchanged": true,
+  "scope_note": "Not a claim of zero session or CSRF-related writes; no report was submitted during browser checks."
+}

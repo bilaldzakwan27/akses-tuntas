@@ -1,0 +1,3 @@
+{% extends 'base.html' %}
+{% block title %}Akses terbatas — AksesTuntas{% endblock %}
+{% block content %}<div class="site-container page-section error-page"><span class="error-number">403</span><span class="icon-tile icon-tile-large">{% include 'components/icon.html' with name='lock' %}</span><h1>Akses ke halaman ini terbatas.</h1><p>Akun Anda tidak memiliki izin untuk membuka halaman atau melakukan tindakan ini.</p><div class="error-actions">{% if staff_profile %}<a class="button button-primary" href="{% url 'core:dashboard' %}">Ke area petugas </a>{% else %}<a class="button button-primary" href="{% url 'core:staff_login' %}">Masuk sebagai petugas </a>{% endif %}<a class="text-link" href="{% url 'core:home' %}">Kembali ke beranda</a></div></div>{% endblock %}

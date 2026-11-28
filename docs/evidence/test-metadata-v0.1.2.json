@@ -1,0 +1,9 @@
+{
+  "time_utc": "2026-11-27T03:48:59.675079+00:00",
+  "python": "3.12.14",
+  "django": "5.2.19",
+  "database": "SQLite",
+  "release": "0.1.2",
+  "command": ".venv/bin/python manage.py test core.tests --verbosity 2",
+  "exit_code": 0
+}

@@ -1,0 +1,1 @@
+<a class="planned-link{% if extra_class %} {{ extra_class }}{% endif %}" href="{% url 'core:development_plan' %}#{{ feature_key }}" data-planned-feature="{{ feature_key }}"{% if feature_title %} aria-label="{{ label }}: {{ feature_title }}. Direncanakan"{% endif %}><span>{{ label }}</span><span class="planned-badge">Direncanakan</span></a>

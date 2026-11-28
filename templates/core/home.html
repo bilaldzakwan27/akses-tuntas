@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}AksesTuntas — Tindak lanjut hambatan akses{% endblock %}
+{% block body_class %}home-page{% endblock %}
+{% block content %}
+<div class="site-container">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <h1 id="hero-title">Akses terhalang?<br><span>Mari tindak lanjuti.</span></h1>
+      <p class="hero-description">Sampaikan hambatan yang Anda temui. Ikuti penanganannya, dari laporan diterima hingga tindakan petugas tercatat.</p>
+      <div class="hero-buttons">
+        <a class="button button-primary button-lg" href="{% url 'core:report' %}">Laporkan hambatan </a>
+        <a class="button button-secondary button-lg" href="{% url 'core:track' %}">{% include 'components/icon.html' with name='search' %} Lacak laporan</a>
+      </div>
+      <p class="hero-reassurance">{% include 'components/icon.html' with name='shield' %} Tanpa akun. Cukup lokasi dan deskripsi.</p>
+    </div>
+    <div class="workflow-card">
+      <div class="workflow-card-header"><div><p class="eyebrow">Alur demo</p><h2>Setiap tahap, terlihat jelas.</h2></div><span class="icon-tile icon-tile-teal">{% include 'components/icon.html' with name='list' %}</span></div>
+      <ol class="home-workflow">
+        <li><span class="workflow-number">01</span><div><h3>Laporan diterima</h3><p>Lokasi dan hambatan tercatat.</p></div></li>
+        <li><span class="workflow-number">02</span><div><h3>Petugas ditugaskan</h3><p>Penanggung jawab dan rencana ditetapkan.</p></div></li>
+        <li><span class="workflow-number">03</span><div><h3>Tindakan dikerjakan</h3><p>Petugas mencatat tindakan yang dilakukan.</p></div></li>
+        <li><span class="workflow-number workflow-number-last">04</span><div><h3>Menunggu pemeriksaan</h3><p>Tindakan tercatat, hasil belum diperiksa.</p></div></li>
+      </ol>
+      <div class="workflow-footnote">{% include 'components/icon.html' with name='info' %}<p>Demo ini berhenti sebelum pemeriksaan hasil. Tindakan tercatat belum berarti akses sudah pulih.</p></div>
+    </div>
+  </section>
+
+  <section class="principles-grid" aria-label="Tentang pelaporan">
+    <article class="principle"><span class="icon-tile">{% include 'components/icon.html' with name='note' %}</span><div><h2>Informasi seperlunya</h2><p>Tidak perlu foto atau informasi tentang disabilitas Anda.</p></div></article>
+    <article class="principle"><span class="icon-tile">{% include 'components/icon.html' with name='key' %}</span><div><h2>Kode lacak pribadi</h2><p>Simpan kode untuk melihat perkembangan laporan Anda.</p></div></article>
+    <article class="principle"><span class="icon-tile">{% include 'components/icon.html' with name='clock' %}</span><div><h2>Riwayat yang tercatat</h2><p>Lihat rencana, tindakan, dan kendala yang masih ada.</p></div></article>
+  </section>
+
+  <section class="locations-section" aria-labelledby="locations-title">
+    <div class="section-heading"><div><p class="eyebrow">Fasilitas demonstrasi</p><h2 id="locations-title">{{ facility.name|default:'Lokasi demo AksesTuntas' }}</h2><p>Pilih area yang sesuai saat membuat laporan.</p></div>{% if location_count %}<span class="quiet-badge">{{ location_count }} area tersedia</span>{% endif %}</div>
+    {% if locations %}
+      <ul class="locations-grid">
+        {% for location in locations %}
+          <li class="location-item"><span class="location-icon">{% include 'components/icon.html' with name='pin' %}</span><div><h3>{{ location.name }}</h3>{% if location.description %}<p>{{ location.description }}</p>{% endif %}</div></li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <div class="empty-state compact"><span class="icon-tile">{% include 'components/icon.html' with name='building' %}</span><h3>Lokasi belum tersedia</h3><p>Lokasi pelaporan akan tampil setelah fasilitas demo disiapkan.</p></div>
+    {% endif %}
+  </section>
+  {% if planned_features %}
+    <section class="planned-home-section" aria-labelledby="planned-home-title">
+      <div class="section-heading"><div><p class="eyebrow">Pengembangan berikutnya</p><h2 id="planned-home-title">Rencana untuk fasilitas</h2><p>Fitur berikut belum aktif. Buka tautannya untuk melihat rencana dan batas yang berlaku.</p></div><a class="text-link" href="{% url 'core:development_plan' %}">Semua rencana fitur</a></div>
+      <ul class="planned-home-grid">
+        {% for feature in planned_features %}
+          {% if feature.key == 'facilities' or feature.key == 'facility-registration' or feature.key == 'facility-qr' %}
+            <li class="planned-home-card"><h3>{{ feature.title }}</h3><p>{{ feature.description }}</p>{% include 'components/planned_link.html' with feature_key=feature.key label='Lihat rencana' feature_title=feature.title %}</li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+</div>
+{% endblock %}
